@@ -580,10 +580,10 @@ function voiceChat() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!SR) return alert("Brauzeringiz ovozli kiritishni qo‘llab-quvvatlamaydi (Chrome'dan kiring).");
 const rec = new SR(); rec.lang = 'uz-UZ';
-rec.onresult = e => { document.getElementById('chat-in').value = e.results.item(0).item(0).transcript; askDiet(); };
 rec.start();
 }
 render();
+  }
 </script>
 </body>
 </html>
