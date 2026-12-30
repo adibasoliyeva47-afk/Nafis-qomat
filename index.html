@@ -7,126 +7,129 @@
     <script src="https://telegram.org"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background-color: #0b1120; color: #f8fafc; padding: 16px; padding-bottom: 40px; }
-        .top-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #1e293b; border: 1px solid #334155; padding: 12px; border-radius: 18px; margin-bottom: 16px; }
-        .stat-item { display: flex; align-items: center; gap: 8px; }
-        .stat-icon { font-size: 22px; }
-        .stat-label { font-size: 11px; color: #94a3b8; }
-        .stat-val { font-size: 14px; font-weight: 700; }
+        body { background-color: #090d16; color: #f8fafc; padding: 14px; padding-bottom: 85px; }
+        
+        /* Yuqori panel */
+        .top-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #131b2e; border: 1px solid #1e293b; padding: 10px; border-radius: 16px; margin-bottom: 14px; }
+        .stat-item { display: flex; align-items: center; gap: 6px; }
+        .stat-icon { font-size: 20px; }
+        .stat-label { font-size: 10px; color: #94a3b8; }
+        .stat-val { font-size: 13px; font-weight: 700; }
         .orange { color: #fb923c; }
         .gold { color: #fbbf24; }
         .emerald { color: #34d399; }
-        .hero-card { background: linear-gradient(135deg, #059669 0%, #0f766e 100%); padding: 22px 16px; border-radius: 24px; text-align: center; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(5, 150, 105, 0.25); }
-        .hero-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #a7f3d0; font-weight: 600; }
-        .hero-title { font-size: 36px; font-weight: 800; margin: 8px 0; }
-        .hero-title span.unit { font-size: 16px; font-weight: 400; color: #d1fae5; }
-        .bju-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(0, 0, 0, 0.22); padding: 12px; border-radius: 16px; margin-top: 14px; }
-        .bju-label { font-size: 11px; color: #a7f3d0; }
-        .bju-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
-        .card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 20px; margin-bottom: 16px; }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .card-title { font-size: 16px; font-weight: 700; color: #34d399; }
-        .api-btn { background: none; border: none; color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer; }
-        .desc { font-size: 12px; color: #94a3b8; margin-bottom: 12px; line-height: 1.4; }
-        textarea { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 12px; color: #fff; font-size: 14px; resize: none; outline: none; }
-        textarea:focus { border-color: #10b981; }
-        .btn-primary { width: 100%; background: #10b981; color: #022c22; border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 700; margin-top: 12px; cursor: pointer; }
+
+        /* Sahifalar */
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Reklama Banneri */
+        .promo-banner { background: linear-gradient(135deg, #065f46 0%, #0f766e 100%); border: 1px solid #10b981; padding: 16px; border-radius: 20px; margin-bottom: 14px; position: relative; overflow: hidden; }
+        .promo-tag { background: rgba(255,255,255,0.2); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-block; margin-bottom: 6px; }
+        .promo-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+        .promo-desc { font-size: 12px; color: #d1fae5; line-height: 1.4; }
+
+        /* Kartalar */
+        .card { background: #131b2e; border: 1px solid #1e293b; padding: 15px; border-radius: 18px; margin-bottom: 14px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .card-title { font-size: 15px; font-weight: 700; color: #34d399; }
+        .sub-text { font-size: 12px; color: #94a3b8; line-height: 1.4; }
+
+        /* Kunlik vazifalar */
+        .task-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0b1120; border-radius: 12px; margin-bottom: 8px; border: 1px solid #1e293b; }
+        .task-row.done { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+        .task-left { display: flex; align-items: center; gap: 10px; }
+        .task-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #1e293b; color: #fbbf24; }
+        .task-row.done .task-badge { background: #10b981; color: #022c22; }
+
+        /* Tariflar */
+        .plan-card { background: #0b1120; border: 1px solid #1e293b; padding: 14px; border-radius: 14px; margin-bottom: 10px; }
+        .plan-card.vip { border-color: #fbbf24; background: linear-gradient(180deg, rgba(251,191,36,0.08) 0%, #0b1120 100%); }
+        .plan-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .plan-name { font-weight: 800; font-size: 15px; }
+        .plan-price { font-weight: 800; color: #34d399; font-size: 14px; }
+        .plan-list { font-size: 12px; color: #94a3b8; margin-bottom: 10px; padding-left: 16px; line-height: 1.5; }
+        .btn-plan { width: 100%; padding: 10px; border-radius: 10px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; background: #1e293b; color: #fff; }
+        .plan-card.vip .btn-plan { background: #fbbf24; color: #090d16; }
+
+        /* Tugmalar va Inputlar */
+        input, select, textarea { width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 12px; padding: 11px; color: #fff; font-size: 14px; outline: none; margin-bottom: 10px; }
+        input:focus, textarea:focus, select:focus { border-color: #10b981; }
+        .btn-primary { width: 100%; background: #10b981; color: #022c22; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
         .btn-primary:disabled { opacity: 0.6; }
-        .result-box { display: none; background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 16px; margin-bottom: 16px; }
-        .res-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .res-xp { background: rgba(251, 191, 36, 0.2); color: #fcd34d; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-        .res-cal { font-size: 13px; color: #e2e8f0; margin-bottom: 6px; }
-        .res-tip { font-size: 12px; color: #a7f3d0; font-style: italic; }
-        .water-card { display: flex; justify-content: space-between; align-items: center; }
-        .water-title { font-size: 16px; font-weight: 700; color: #38bdf8; }
-        .btn-water { background: #38bdf8; color: #082f49; border: none; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
-        .badges-title { font-size: 16px; font-weight: 700; color: #fbbf24; margin-bottom: 12px; }
-        .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-        .badge { background: #0f172a; border: 1px solid #334155; padding: 12px 6px; border-radius: 14px; opacity: 0.4; }
-        .badge.active { opacity: 1; border-color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
-        .badge-icon { font-size: 26px; margin-bottom: 4px; }
-        .badge-name { font-size: 11px; font-weight: 600; }
+        .btn-blue { background: #38bdf8; color: #082f49; border: none; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+        /* Mashq kartalari */
+        .ex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+        .ex-btn { background: #0b1120; border: 1px solid #334155; color: #fff; padding: 12px 8px; border-radius: 14px; text-align: center; cursor: pointer; }
+        .ex-btn.selected { border-color: #10b981; background: rgba(16, 185, 129, 0.12); }
+
+        /* Kaloriya doirasi */
+        .hero-cal { background: linear-gradient(135deg, #059669 0%, #0f766e 100%); padding: 18px; border-radius: 20px; text-align: center; margin-bottom: 14px; }
+        .hero-num { font-size: 32px; font-weight: 800; margin: 4px 0; }
+        .bju-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 12px; margin-top: 10px; font-size: 12px; }
+
+        /* Nishonlar to'plami */
+        .badge-section-title { font-size: 13px; font-weight: 700; color: #fbbf24; margin: 12px 0 8px 0; }
+        .badges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .badge-box { background: #0b1120; border: 1px solid #1e293b; padding: 8px 4px; border-radius: 12px; text-align: center; opacity: 0.35; }
+        .badge-box.unlocked { opacity: 1; border-color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+        .badge-ico { font-size: 20px; margin-bottom: 3px; }
+        .badge-ttl { font-size: 9px; font-weight: 700; line-height: 1.2; }
+        .badge-req { font-size: 8px; color: #94a3b8; margin-top: 2px; }
+
+        /* Liga va Musobaqa */
+        .tabs { display: flex; gap: 6px; margin-bottom: 12px; background: #0b1120; padding: 4px; border-radius: 12px; }
+        .tab-btn { flex: 1; padding: 8px; border: none; border-radius: 9px; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .tab-btn.active { background: #10b981; color: #022c22; }
+        .rank-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0b1120; border-radius: 12px; margin-bottom: 6px; font-size: 13px; }
+        .rank-row.me { border: 1px solid #10b981; background: rgba(16, 185, 129, 0.1); }
+
+        /* Pastki menyu */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #131b2e; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px; z-index: 100; }
+        .nav-item { background: none; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; }
+        .nav-item.active { color: #34d399; }
+        .nav-ico { font-size: 18px; }
     </style>
 </head>
 <body>
+
+    <!-- Yuqori Doimiy Panel -->
     <div class="top-bar">
-        <div class="stat-item"><span class="stat-icon">🔥</span><div><div class="stat-label">Streak</div><div class="stat-val orange" id="streak-display">1 kun</div></div></div>
-        <div class="stat-item"><span class="stat-icon">⚡</span><div><div class="stat-label">Jami XP</div><div class="stat-val gold" id="xp-display">0 XP</div></div></div>
-        <div class="stat-item"><span class="stat-icon">🌿</span><div><div class="stat-label">Maqom</div><div class="stat-val emerald" id="rank-display">Boshlovchi</div></div></div>
+        <div class="stat-item"><span class="stat-icon">🔥</span><div><div class="stat-label">Seriya</div><div class="stat-val orange" id="top-streak">1 kun</div></div></div>
+        <div class="stat-item"><span class="stat-icon">⚡</span><div><div class="stat-label">Jami XP</div><div class="stat-val gold" id="top-xp">20 XP</div></div></div>
+        <div class="stat-item"><span class="stat-icon">🦢</span><div><div class="stat-label">Maqom</div><div class="stat-val emerald" id="top-rank">Boshlovchi</div></div></div>
     </div>
-    <div class="hero-card">
-        <div class="hero-sub">Bugungi kaloriya balansi</div>
-        <div class="hero-title"><span id="cal-eaten">0</span> / 1800 <span class="unit">kkal</span></div>
-        <div class="bju-grid">
-            <div><div class="bju-label">Oqsil</div><div class="bju-val" id="prot-val">0g</div></div>
-            <div><div class="bju-label">Yog'</div><div class="bju-val" id="fat-val">0g</div></div>
-            <div><div class="bju-label">Uglevod</div><div class="bju-val" id="carb-val">0g</div></div>
+
+    <!-- 1. ASOSIY SAHIFA -->
+    <div id="page-home" class="page active">
+        <!-- Reklama / Aksiya Banneri -->
+        <div class="promo-banner">
+            <span class="promo-tag">🎁 MAXSUS IMKONIYAT</span>
+            <div class="promo-title">1-oy mutlaqo BEPUL foydalaning!</div>
+            <div class="promo-desc" id="trial-text">Bepul sinov muddatingiz: 30 kun qoldi. Barcha AI va Liga imkoniyatlari ochiq!</div>
         </div>
-    </div>
-    <div class="card">
-        <div class="card-header">
-            <div class="card-title">🥗 AI Ovqat Tahlilchisi</div>
-            <button class="api-btn" onclick="setApiKey()">API Kalit sozlash</button>
-        </div>
-        <div class="desc">Nima yeganingizni yozing (masalan: "1 kosa mastava va 1 bo'lak non"):</div>
-        <textarea id="food-input" rows="2" placeholder="Taom nomini kiriting..."></textarea>
-        <button class="btn-primary" id="analyze-btn" onclick="analyzeFood()">Hisoblash va +25 XP olish</button>
-    </div>
-    <div class="result-box" id="result-box">
-        <div class="res-top"><strong id="res-name" style="color: #6ee7b7;"></strong><span class="res-xp" id="res-xp"></span></div>
-        <div class="res-cal" id="res-cal"></div>
-        <div class="res-tip" id="res-tip"></div>
-    </div>
-    <div class="card water-card">
-        <div><div class="water-title">💧 Suv balansi</div><div class="desc" style="margin: 2px 0 0 0;"><span id="water-val">0</span> / 2000 ml</div></div>
-        <button class="btn-water" onclick="addWater()">+250 ml (+5 XP)</button>
-    </div>
-    <div class="card">
-        <div class="badges-title">🏅 Mening Nishonlarim</div>
-        <div class="badges-grid">
-            <div class="badge" id="badge-first"><div class="badge-icon">🌱</div><div class="badge-name">Ilk Qadam</div></div>
-            <div class="badge" id="badge-water"><div class="badge-icon">💧</div><div class="badge-name">Suv Malikasi</div></div>
-            <div class="badge" id="badge-xp"><div class="badge-icon">👑</div><div class="badge-name">100 XP Ustasi</div></div>
-        </div>
-    </div>
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        let state = JSON.parse(localStorage.getItem('nafis_qomat_v1')) || { cal: 0, prot: 0, fat: 0, carb: 0, xp: 0, water: 0 };
-        function saveAndRender() {
-            localStorage.setItem('nafis_qomat_v1', JSON.stringify(state));
-            document.getElementById('cal-eaten').innerText = state.cal;
-            document.getElementById('prot-val').innerText = state.prot + 'g';
-            document.getElementById('fat-val').innerText = state.fat + 'g';
-            document.getElementById('carb-val').innerText = state.carb + 'g';
-            document.getElementById('xp-display').innerText = state.xp + ' XP';
-            document.getElementById('water-val').innerText = state.water;
-            if (state.xp > 0) document.getElementById('badge-first').classList.add('active');
-            if (state.water >= 1000) document.getElementById('badge-water').classList.add('active');
-            if (state.xp >= 100) {
-                document.getElementById('badge-xp').classList.add('active');
-                document.getElementById('rank-display').innerText = "Faol";
-            }
-        }
-        function setApiKey() {
-            const current = localStorage.getItem('gemini_key') || '';
-            const key = prompt("Google AI Studio (Gemini) API kalitingizni kiriting:", current);
-            if (key) { localStorage.setItem('gemini_key', key.trim()); alert("API kalit saqlandi!"); }
-        }
-        async function analyzeFood() {
-            let apiKey = localStorage.getItem('gemini_key');
-            if (!apiKey) { setApiKey(); apiKey = localStorage.getItem('gemini_key'); if (!apiKey) return; }
-            const food = document.getElementById('food-input').value.trim();
-            if (!food) return;
-            const btn = document.getElementById('analyze-btn');
-            btn.innerText = "AI tahlil qilmoqda..."; btn.disabled = true;
-            const promptText = `Sen o'zbek milliy va jahon taomlarini biladigan dietologsan. Quyidagi taomning kaloriya, oqsil, yog' va uglevodini hisobla. Taom: "${food}". Javobni FAQAT JSON formatda qaytar: {"name": "Taom nomi", "calories": 350, "protein": 15, "fat": 12, "carbs": 45, "xp": 25, "tip": "Qisqa foydali maslahat"}`;
-            try {
-                const res = await fetch(`https://googleapis.com{apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-                });
-                const raw = await res.json();
-                const text = raw.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
-                const data = JSON.parse(text);
+
+        <!-- Kunlik Vazifalar -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📋 Kunlik vazifalar (<span id="tasks-done-count">0</span>/5)</div>
+                <span style="font-size:11px; color:#fbbf24;" id="perfect-days-txt">Mukammal: 0 kun</span>
+            </div>
+            <div class="task-row" id="t-breakfast">
+                <div class="task-left"><span>🌅</span><div><div style="font-size:13px;font-weight:600;">Nonushta (rasm + me'yor)</div><div class="sub-text" id="lim-b">Chegara: 480 kkal</div></div></div>
+                <span class="task-badge" id="st-b">+10 XP</span>
+            </div>
+            <div class="task-row" id="t-lunch">
+                <div class="task-left"><span>☀️</span><div><div style="font-size:13px;font-weight:600;">Tushlik / Obed (rasm + me'yor)</div><div class="sub-text" id="lim-l">Chegara: 640 kkal</div></div></div>
+                <span class="task-badge" id="st-l">+10 XP</span>
+            </div>
+            <div class="task-row" id="t-dinner">
+                <div class="task-left"><span>🌙</span><div><div style="font-size:13px;font-weight:600;">Kechki ovqat (rasm + me'yor)</div><div class="sub-text" id="lim-d">Chegara: 480 kkal</div></div></div>
+                <span class="task-badge" id="st-d">+10 XP</span>
+            </div>
+            <div class="task-row" id="t-water">
+                <div class="task-left"><span>💧</span><div><div style="font-size:13px;font-weight:600;">Suv nazorati (2 600 ml)</div><div class="sub-text"><span id="home-water">0</span> / 2600 ml ichildi</div></div></div>
+                <span class="task-badge" id="st-w">0 / 130 XP</span>
+            </div>
