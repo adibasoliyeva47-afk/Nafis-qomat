@@ -409,14 +409,83 @@ function addLog(txt, hpAdd) {
 }
 
 function render() {
-  function loadYT() {
-const url = document.getElementById('yt-url').value.trim();
-const m = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-if (!m) return alert("To‘g‘ri YouTube video ssilkasini kiriting!");
-const id = m.pop();
-const src = "https://" + "https://youtube.com" + id;
-document.getElementById('yt-box').innerHTML = `<iframe width="100%" height="210" style="border-radius:14px;border:none" src="${src}" allowfullscreen></iframe><button type="button" class="btn" onclick="addLog('Video mashq bajarildi',15);save()">✅ Video mashqni bajardim (+15 HP)</button>`;
+  const lost = Math.max(0, +(st.wStart - st.wCurr).toFixed(1));
+  const lvl = getLvl(st.wCurr);
+  document.getElementById('top-st').innerText = st.streak;
+  document.getElementById('top-hp').innerText = st.hp;
+  document.getElementById('top-rk').innerText = lvl.split(': ')[1];
+  document.getElementById('hm-hp').innerText = st.hp;
+  document.getElementById('hm-kg').innerText = lost;
+
+  let mCnt = (st.meals.b?1:0) + (st.meals.l?1:0) + (st.meals.d?1:0);
+  document.getElementById('ring-txt').innerText = mCnt + "/3";
+  document.getElementById('food-ring').style.background = `conic-gradient(#10b981 ${mCnt * 120}deg, #e2e8f0 0deg)`;
+  ['b','l','d'].forEach(k => { if(st.meals[k]) document.getElementById('r-'+k).classList.add('ok'); });
+
+  let steps = Math.floor(st.water / 200);
+  let wHp = steps >= 13 ? 30 : steps * 2;
+  document.getElementById('wat-ml').innerText = st.water;
+  document.getElementById('jar-fill').style.height = Math.min(100, Math.round((st.water / 2600) * 100)) + "%";
+  document.getElementById('w-hp-txt').innerText = wHp + " / 30 HP";
+  if (st.water >= 2600) document.getElementById('r-w').classList.add('ok');
+
+  let eCnt = (st.ex.walk?1:0) + (st.ex.fast?1:0) + (st.ex.run?1:0);
+  document.getElementById('ex-cnt').innerText = eCnt;
+  ['walk','fast','run'].forEach(k => { if(st.ex[k]) document.getElementById('vs-'+k).classList.add('on'); });
+
+  document.getElementById('cal-cur').innerText = st.cal;
+  document.getElementById('cal-max').innerText = st.tCal;
+
+  const totalNeed = Math.max(1, st.wStart - st.wGoal);
+  const pct = Math.min(100, Math.max(0, Math.round((lost / totalNeed) * 100)));
+  document.getElementById('sh-s').innerText = st.wStart + " kg";
+  document.getElementById('sh-g').innerText = st.wGoal + " kg";
+  document.getElementById('sh-lvl').innerText = lvl;
+  document.getElementById('sh-bar').style.width = pct + "%";
+  document.getElementById('sh-pct').innerText = pct + "% bajarildi";
+  document.getElementById('sh-desc').innerText = `Hozirgi vazn: ${st.wCurr} kg • Yo‘qotildi: ${lost} kg • Marragacha: ${Math.max(0, +(st.wCurr - st.wGoal).toFixed(1))} kg qoldi`;
+
+  document.getElementById('xp-tot').innerText = st.hp;
+  document.getElementById('xp-log').innerHTML = st.logs.map(l => `<div class="row"><span>${l.t} <small style="color:#94a3b8">(${l.d})</small></span><b style="color:#059669">${l.x}</b></div>`).join('');
+
+  const stBadges = [{i:'🌱',n:'1-kun',o:1},{i:'🔥',n:'3 kun',o:st.streak>=3},{i:'⚡',n:'7 kun',o:st.streak>=7},{i:'🌙',n:'30 kun',o:st.streak>=30},{i:'💯',n:'100 kun',o:st.streak>=100},{i:'🏆',n:'365 kun',o:st.streak>=365},{i:'💎',n:'700 kun',o:st.streak>=700},{i:'👑',n:'1000 kun',o:st.streak>=1000}];
+  const wgBadges = [{i:'🪶',n:'-1 kg',o:lost>=1},{i:'🍃',n:'-1.5 kg',o:lost>=1.5},{i:'✨',n:'-2 kg',o:lost>=2},{i:'🌸',n:'-3 kg',o:lost>=3},{i:'🦋',n:'-5 kg',o:lost>=5},{i:'🦢',n:'-15 kg',o:lost>=15},{i:'👑',n:'-50 kg',o:lost>=50},{i:'🌌',n:'-60 kg',o:lost>=60}];
+  const tmBadges = [{i:'⏳',n:'1.5 soat/kun',o:st.minsToday>=90},{i:'🔥',n:'3+ soat/kun',o:st.minsToday>=180},{i:'💎',n:'6 soat/kun',o:st.minsToday>=360},{i:'📅',n:'7 soat/hafta',o:st.minsWeek>=420},{i:'🚀',n:'15 soat/hafta',o:st.minsWeek>=900},{i:'👑',n:'30 soat/hafta',o:st.minsWeek>=1800}];
+  const scBadges = [{i:'🤝',n:'1 do‘st',o:st.friends.length>=1},{i:'👯‍♀️',n:'5 do‘st',o:st.friends.length>=5},{i:'🌟',n:'10 do‘st',o:st.friends.length>=10},{i:'⭐',n:'Baholovchi',o:st.rated},{i:'💡',n:'Fikr muallifi',o:st.fed}];
+  document.getElementById('bg-st').innerHTML = stBadges.map(b => `<div class="bb ${b.o?'on':''}"><b>${b.i}</b><br>${b.n}</div>`).join('');
+  document.getElementById('bg-wg').innerHTML = wgBadges.map(b => `<div class="bb ${b.o?'on':''}"><b>${b.i}</b><br>${b.n}</div>`).join('');
+  document.getElementById('bg-tm').innerHTML = tmBadges.map(b => `<div class="bb ${b.o?'on':''}"><b>${b.i}</b><br>${b.n}</div>`).join('');
+  document.getElementById('bg-soc').innerHTML = scBadges.map(b => `<div class="bb ${b.o?'on':''}"><b>${b.i}</b><br>${b.n}</div>`).join('');
+
+  document.getElementById('fr-list').innerHTML = st.friends.length ? st.friends.map((f,i) => `<div class="row"><span>#${i+1} ${f}</span><b style="color:#059669">Faol</b></div>`).join('') : '<p style="font-size:12px;color:#64748b">Hali do‘stlar taklif qilinmagan.</p>';
+  document.getElementById('succ-list').innerHTML = st.succ.map(s => `<div class="row ok"><span>🌟 ${s}</span></div>`).join('');
+  document.getElementById('stat-box').innerHTML = `
+    <div class="row"><span>⚖️ Yo‘qotilgan vazn:</span><b>-${lost} kg</b></div>
+    <div class="row"><span>🎯 Hozirgi daraja:</span><b>${lvl}</b></div>
+    <div class="row"><span>⏱️ Ilovadagi faollik:</span><b>Bugun ${st.minsToday} daq / Hafta ${st.minsWeek} daq</b></div>
+    <div class="row"><span>📅 Kirgan kunlar soni:</span><b>${st.daysActive} kun</b></div>
+    <div class="row"><span>👥 Taklif qilingan do‘stlar:</span><b>${st.friends.length} nafar</b></div>
+    <div class="row"><span>🩺 Dietolog maslahatlari:</span><b>${st.dietCount} marta</b></div>
+  `;
+  document.getElementById('cur-pl').innerText = st.plan;
+  renderComp('week'); renderRes('week');
 }
+
+function addWater() { if (st.water < 2600) { st.water += 200; addLog(`Suv ichildi (${st.water} ml)`, st.water === 2600 ? 6 : 2); save(); } }
+function doMainEx(t) { if (!st.ex[t]) { st.ex[t] = true; addLog(`Kunlik mashq (${t}) bajarildi`, 10); save(); } }
+function saveStart() { const n = document.getElementById('st-name').value.trim(), w = parseFloat(document.getElementById('st-w').value), h = parseFloat(document.getElementById('st-h').value); if (n) st.name = n; if (w > 0) { st.wStart = w; st.wCurr = w; st.tCal = Math.round(w * 21); } if (h > 0) st.height = h; document.getElementById('st-info').innerText = `✅ Saqlandi: ${st.name}, Start vazn: ${st.wStart} kg`; save(); }
+function saveFinish() { const c = parseFloat(document.getElementById('fn-w').value), g = parseFloat(document.getElementById('fn-g').value); if (c > 0) st.wCurr = c; if (g > 0) st.wGoal = g; addLog(`Vazn yangilandi: ${st.wCurr} kg`, 5); save(); }
+function renderComp(p) { const m = p === 'week' ? 1 : (p === 'month' ? 3 : 8); const arr = [{ n: st.name + " (Siz)", hp: st.hp, me: 1 }, { n: "Madina K.", hp: 320 * m }, { n: "Dilnoza R.", hp: 240 * m }].sort((a, b) => b.hp - a.hp); document.getElementById('comp-list').innerHTML = arr.map((u, i) => `<div class="row ${u.me?'ok':''}"><span>#${i+1} <b>${u.n}</b></span><b style="color:#d97706">${u.hp} HP</b></div>`).join(''); }
+function renderRes(p) { const lost = Math.max(0, +(st.wStart - st.wCurr).toFixed(1)); const m = p === 'week' ? 1 : (p === 'month' ? 2.5 : 5); const arr = [{ n: st.name + " (Siz)", kg: lost, me: 1 }, { n: "Madina K.", kg: +(1.8 * m).toFixed(1) }, { n: "Dilnoza R.", kg: +(1.3 * m).toFixed(1) }].sort((a, b) => b.kg - a.kg); document.getElementById('res-list').innerHTML = arr.map((u, i) => `<div class="row ${u.me?'ok':''}"><span>#${i+1} <b>${u.n}</b></span><b style="color:#059669">-${u.kg} kg</b></div>`).join(''); }
+
+function loadYT() {
+  const url = document.getElementById('yt-url').value.trim();
+  const m = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (!m) return alert("To‘g‘ri YouTube video ssilkasini kiriting!");
+  const src = "https://youtube.com" + m.pop();
+  document.getElementById('yt-box').innerHTML = `<iframe width="100%" height="210" style="border-radius:14px;border:none" src="${src}" allowfullscreen></iframe><button type="button" class="btn" onclick="addLog('Video mashq bajarildi',15);save()">✅ Video mashqni bajardim (+15 HP)</button>`;
+}
+
 
 function copyRef() {
 const inp = document.getElementById('ref-link');
@@ -513,7 +582,6 @@ rec.onresult = e => { document.getElementById('chat-in').value = e.results.item(
 rec.start();
 }
 render();
-}
 </script>
 </body>
 </html>
