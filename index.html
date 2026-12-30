@@ -5,111 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nafis Qomat — AI Ozish Ilovasi</title>
     <script src="https://telegram.org"></script>
-    <script src="https://tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #0b1120; color: #f8fafc; padding: 16px; padding-bottom: 40px; }
+        .top-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #1e293b; border: 1px solid #334155; padding: 12px; border-radius: 18px; margin-bottom: 16px; }
+        .stat-item { display: flex; align-items: center; gap: 8px; }
+        .stat-icon { font-size: 22px; }
+        .stat-label { font-size: 11px; color: #94a3b8; }
+        .stat-val { font-size: 14px; font-weight: 700; }
+        .orange { color: #fb923c; }
+        .gold { color: #fbbf24; }
+        .emerald { color: #34d399; }
+        .hero-card { background: linear-gradient(135deg, #059669 0%, #0f766e 100%); padding: 22px 16px; border-radius: 24px; text-align: center; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(5, 150, 105, 0.25); }
+        .hero-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #a7f3d0; font-weight: 600; }
+        .hero-title { font-size: 36px; font-weight: 800; margin: 8px 0; }
+        .hero-title span.unit { font-size: 16px; font-weight: 400; color: #d1fae5; }
+        .bju-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(0, 0, 0, 0.22); padding: 12px; border-radius: 16px; margin-top: 14px; }
+        .bju-label { font-size: 11px; color: #a7f3d0; }
+        .bju-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+        .card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 20px; margin-bottom: 16px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .card-title { font-size: 16px; font-weight: 700; color: #34d399; }
+        .api-btn { background: none; border: none; color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer; }
+        .desc { font-size: 12px; color: #94a3b8; margin-bottom: 12px; line-height: 1.4; }
+        textarea { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 12px; color: #fff; font-size: 14px; resize: none; outline: none; }
+        textarea:focus { border-color: #10b981; }
+        .btn-primary { width: 100%; background: #10b981; color: #022c22; border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 700; margin-top: 12px; cursor: pointer; }
+        .btn-primary:disabled { opacity: 0.6; }
+        .result-box { display: none; background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 16px; margin-bottom: 16px; }
+        .res-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .res-xp { background: rgba(251, 191, 36, 0.2); color: #fcd34d; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+        .res-cal { font-size: 13px; color: #e2e8f0; margin-bottom: 6px; }
+        .res-tip { font-size: 12px; color: #a7f3d0; font-style: italic; }
+        .water-card { display: flex; justify-content: space-between; align-items: center; }
+        .water-title { font-size: 16px; font-weight: 700; color: #38bdf8; }
+        .btn-water { background: #38bdf8; color: #082f49; border: none; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .badges-title { font-size: 16px; font-weight: 700; color: #fbbf24; margin-bottom: 12px; }
+        .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+        .badge { background: #0f172a; border: 1px solid #334155; padding: 12px 6px; border-radius: 14px; opacity: 0.4; }
+        .badge.active { opacity: 1; border-color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+        .badge-icon { font-size: 26px; margin-bottom: 4px; }
+        .badge-name { font-size: 11px; font-weight: 600; }
+    </style>
 </head>
-<body class="bg-slate-950 text-white font-sans p-4 pb-24">
-
-    <div class="flex justify-between items-center bg-slate-900 border border-slate-800 p-3 rounded-2xl mb-4 shadow">
-        <div class="flex items-center space-x-2">
-            <span class="text-2xl">🔥</span>
-            <div>
-                <p class="text-[11px] text-slate-400">Streak</p>
-                <p class="font-bold text-orange-400 text-sm" id="streak-display">1 kun</p>
-            </div>
-        </div>
-        <div class="flex items-center space-x-2">
-            <span class="text-2xl">⚡</span>
-            <div>
-                <p class="text-[11px] text-slate-400">Jami XP</p>
-                <p class="font-bold text-amber-400 text-sm" id="xp-display">0 XP</p>
-            </div>
-        </div>
-        <div class="flex items-center space-x-2">
-            <span class="text-2xl">🌿</span>
-            <div>
-                <p class="text-[11px] text-slate-400">Maqom</p>
-                <p class="font-bold text-emerald-400 text-sm" id="rank-display">Boshlovchi</p>
-            </div>
+<body>
+    <div class="top-bar">
+        <div class="stat-item"><span class="stat-icon">🔥</span><div><div class="stat-label">Streak</div><div class="stat-val orange" id="streak-display">1 kun</div></div></div>
+        <div class="stat-item"><span class="stat-icon">⚡</span><div><div class="stat-label">Jami XP</div><div class="stat-val gold" id="xp-display">0 XP</div></div></div>
+        <div class="stat-item"><span class="stat-icon">🌿</span><div><div class="stat-label">Maqom</div><div class="stat-val emerald" id="rank-display">Boshlovchi</div></div></div>
+    </div>
+    <div class="hero-card">
+        <div class="hero-sub">Bugungi kaloriya balansi</div>
+        <div class="hero-title"><span id="cal-eaten">0</span> / 1800 <span class="unit">kkal</span></div>
+        <div class="bju-grid">
+            <div><div class="bju-label">Oqsil</div><div class="bju-val" id="prot-val">0g</div></div>
+            <div><div class="bju-label">Yog'</div><div class="bju-val" id="fat-val">0g</div></div>
+            <div><div class="bju-label">Uglevod</div><div class="bju-val" id="carb-val">0g</div></div>
         </div>
     </div>
-
-    <div class="bg-gradient-to-br from-emerald-600 to-teal-800 p-5 rounded-3xl mb-5 shadow-lg text-center">
-        <p class="text-xs uppercase tracking-wider text-emerald-100">Bugungi kaloriya balansi</p>
-        <h1 class="text-4xl font-extrabold my-2"><span id="cal-eaten">0</span> / 1800 <span class="text-base font-normal">kkal</span></h1>
-        
-        <div class="grid grid-cols-3 gap-2 mt-4 bg-black/25 p-3 rounded-2xl text-xs">
-            <div>
-                <p class="text-emerald-200">Oqsil</p>
-                <p class="font-bold text-sm" id="prot-val">0g</p>
-            </div>
-            <div>
-                <p class="text-emerald-200">Yog'</p>
-                <p class="font-bold text-sm" id="fat-val">0g</p>
-            </div>
-            <div>
-                <p class="text-emerald-200">Uglevod</p>
-                <p class="font-bold text-sm" id="carb-val">0g</p>
-            </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">🥗 AI Ovqat Tahlilchisi</div>
+            <button class="api-btn" onclick="setApiKey()">API Kalit sozlash</button>
+        </div>
+        <div class="desc">Nima yeganingizni yozing (masalan: "1 kosa mastava va 1 bo'lak non"):</div>
+        <textarea id="food-input" rows="2" placeholder="Taom nomini kiriting..."></textarea>
+        <button class="btn-primary" id="analyze-btn" onclick="analyzeFood()">Hisoblash va +25 XP olish</button>
+    </div>
+    <div class="result-box" id="result-box">
+        <div class="res-top"><strong id="res-name" style="color: #6ee7b7;"></strong><span class="res-xp" id="res-xp"></span></div>
+        <div class="res-cal" id="res-cal"></div>
+        <div class="res-tip" id="res-tip"></div>
+    </div>
+    <div class="card water-card">
+        <div><div class="water-title">💧 Suv balansi</div><div class="desc" style="margin: 2px 0 0 0;"><span id="water-val">0</span> / 2000 ml</div></div>
+        <button class="btn-water" onclick="addWater()">+250 ml (+5 XP)</button>
+    </div>
+    <div class="card">
+        <div class="badges-title">🏅 Mening Nishonlarim</div>
+        <div class="badges-grid">
+            <div class="badge" id="badge-first"><div class="badge-icon">🌱</div><div class="badge-name">Ilk Qadam</div></div>
+            <div class="badge" id="badge-water"><div class="badge-icon">💧</div><div class="badge-name">Suv Malikasi</div></div>
+            <div class="badge" id="badge-xp"><div class="badge-icon">👑</div><div class="badge-name">100 XP Ustasi</div></div>
         </div>
     </div>
-
-    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl mb-4">
-        <div class="flex justify-between items-center mb-2">
-            <h2 class="font-bold text-emerald-400">🥗 AI Ovqat Tahlilchisi</h2>
-            <button onclick="setApiKey()" class="text-[11px] text-slate-400 underline">API Kalit sozlash</button>
-        </div>
-        <p class="text-xs text-slate-400 mb-3">Nima yeganingizni yozing (masalan: "1 kosa mastava va 1 bo'lak non"):</p>
-        <textarea id="food-input" rows="2" class="w-full bg-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Taom nomini kiriting..."></textarea>
-        <button onclick="analyzeFood()" id="analyze-btn" class="w-full mt-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition">
-            Hisoblash va +25 XP olish
-        </button>
-    </div>
-
-    <div id="result-box" class="hidden bg-slate-900 border border-emerald-500/50 p-4 rounded-2xl mb-4">
-        <div class="flex justify-between items-center mb-1">
-            <h3 class="font-bold text-emerald-400" id="res-name"></h3>
-            <span class="bg-amber-500/20 text-amber-300 text-xs px-2 py-1 rounded-lg font-bold" id="res-xp"></span>
-        </div>
-        <p class="text-sm text-slate-200 mb-2" id="res-cal"></p>
-        <p class="text-xs text-slate-400 italic" id="res-tip"></p>
-    </div>
-
-    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex justify-between items-center mb-4">
-        <div>
-            <h3 class="font-bold text-sky-400">💧 Suv balansi</h3>
-            <p class="text-xs text-slate-400"><span id="water-val">0</span> / 2000 ml</p>
-        </div>
-        <button onclick="addWater()" class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">
-            +250 ml (+5 XP)
-        </button>
-    </div>
-
-    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-        <h3 class="font-bold text-amber-400 mb-3">🏅 Mening Nishonlarim</h3>
-        <div class="grid grid-cols-3 gap-2 text-center text-xs" id="badges-grid">
-            <div class="bg-slate-800/80 p-3 rounded-xl opacity-50" id="badge-first">
-                <div class="text-2xl mb-1">🌱</div>
-                <p class="font-semibold">Ilk Qadam</p>
-            </div>
-            <div class="bg-slate-800/80 p-3 rounded-xl opacity-50" id="badge-water">
-                <div class="text-2xl mb-1">💧</div>
-                <p class="font-semibold">Suv Malikasi</p>
-            </div>
-            <div class="bg-slate-800/80 p-3 rounded-xl opacity-50" id="badge-xp">
-                <div class="text-2xl mb-1">👑</div>
-                <p class="font-semibold">100 XP Ustasi</p>
-            </div>
-        </div>
-    </div>
-
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
-
-        let state = JSON.parse(localStorage.getItem('nafis_qomat_v1')) || {
-            cal: 0, prot: 0, fat: 0, carb: 0, xp: 0, water: 0
-        };
-
+        let state = JSON.parse(localStorage.getItem('nafis_qomat_v1')) || { cal: 0, prot: 0, fat: 0, carb: 0, xp: 0, water: 0 };
         function saveAndRender() {
             localStorage.setItem('nafis_qomat_v1', JSON.stringify(state));
             document.getElementById('cal-eaten').innerText = state.cal;
@@ -118,41 +101,26 @@
             document.getElementById('carb-val').innerText = state.carb + 'g';
             document.getElementById('xp-display').innerText = state.xp + ' XP';
             document.getElementById('water-val').innerText = state.water;
-
-            if (state.xp > 0) document.getElementById('badge-first').classList.remove('opacity-50');
-            if (state.water >= 1000) document.getElementById('badge-water').classList.remove('opacity-50');
+            if (state.xp > 0) document.getElementById('badge-first').classList.add('active');
+            if (state.water >= 1000) document.getElementById('badge-water').classList.add('active');
             if (state.xp >= 100) {
-                document.getElementById('badge-xp').classList.remove('opacity-50');
+                document.getElementById('badge-xp').classList.add('active');
                 document.getElementById('rank-display').innerText = "Faol";
             }
         }
-
         function setApiKey() {
             const current = localStorage.getItem('gemini_key') || '';
             const key = prompt("Google AI Studio (Gemini) API kalitingizni kiriting:", current);
-            if (key) {
-                localStorage.setItem('gemini_key', key.trim());
-                alert("API kalit saqlandi!");
-            }
+            if (key) { localStorage.setItem('gemini_key', key.trim()); alert("API kalit saqlandi!"); }
         }
-
         async function analyzeFood() {
             let apiKey = localStorage.getItem('gemini_key');
-            if (!apiKey) {
-                setApiKey();
-                apiKey = localStorage.getItem('gemini_key');
-                if (!apiKey) return;
-            }
-
+            if (!apiKey) { setApiKey(); apiKey = localStorage.getItem('gemini_key'); if (!apiKey) return; }
             const food = document.getElementById('food-input').value.trim();
             if (!food) return;
-
             const btn = document.getElementById('analyze-btn');
-            btn.innerText = "AI tahlil qilmoqda...";
-            btn.disabled = true;
-
+            btn.innerText = "AI tahlil qilmoqda..."; btn.disabled = true;
             const promptText = `Sen o'zbek milliy va jahon taomlarini biladigan dietologsan. Quyidagi taomning kaloriya, oqsil, yog' va uglevodini hisobla. Taom: "${food}". Javobni FAQAT JSON formatda qaytar: {"name": "Taom nomi", "calories": 350, "protein": 15, "fat": 12, "carbs": 45, "xp": 25, "tip": "Qisqa foydali maslahat"}`;
-
             try {
                 const res = await fetch(`https://googleapis.com{apiKey}`, {
                     method: 'POST',
@@ -162,35 +130,3 @@
                 const raw = await res.json();
                 const text = raw.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
                 const data = JSON.parse(text);
-
-                state.cal += data.calories;
-                state.prot += data.protein;
-                state.fat += data.fat;
-                state.carb += data.carbs;
-                state.xp += data.xp;
-                saveAndRender();
-
-                document.getElementById('res-name').innerText = data.name;
-                document.getElementById('res-xp').innerText = `+${data.xp} XP`;
-                document.getElementById('res-cal').innerText = `${data.calories} kkal (O: ${data.protein}g, Y: ${data.fat}g, U: ${data.carbs}g)`;
-                document.getElementById('res-tip').innerText = "💡 " + data.tip;
-                document.getElementById('result-box').classList.remove('hidden');
-                document.getElementById('food-input').value = '';
-            } catch (e) {
-                alert("Xatolik: API kalitni tekshiring yoki qayta urinib ko'ring.");
-            }
-
-            btn.innerText = "Hisoblash va +25 XP olish";
-            btn.disabled = false;
-        }
-
-        function addWater() {
-            state.water += 250;
-            state.xp += 5;
-            saveAndRender();
-        }
-
-        saveAndRender();
-    </script>
-</body>
-</html>
