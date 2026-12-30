@@ -124,3 +124,129 @@ input,select,textarea{width:100%;background:#0b1120;border:1px solid #334155;bor
 </div>
 
 </div>
+<!-- 4. QOMAT VA NISHONLAR -->
+<div id="v-body" class="view">
+<div class="panel">
+<div class="ptitle"><span>🎯 Qomat va Maqsad</span><span style="color:#fbbf24;font-size:11px">45–150 kg</span></div>
+<div class="grid3" style="text-align:center">
+<div style="background:#0b1120;padding:8px;border-radius:10px"><div style="font-size:10px;color:#94a3b8">Boshlang‘ich</div><b id="w-s">80 kg</b></div>
+<div style="background:#0b1120;padding:8px;border-radius:10px"><div style="font-size:10px;color:#94a3b8">Hozirgi</div><b id="w-c" style="color:#34d399">80 kg</b></div>
+<div style="background:#0b1120;padding:8px;border-radius:10px"><div style="font-size:10px;color:#94a3b8">Maqsad</div><b id="w-g" style="color:#fbbf24">65 kg</b></div>
+</div>
+<div style="background:#0b1120;padding:10px;border-radius:12px;text-align:center;margin-bottom:8px">
+<div style="font-weight:800;color:#34d399;font-size:14px" id="lvl-txt">7-daraja: 🌸 Go‘zal Muvozanat</div>
+<div style="font-size:11px;color:#94a3b8;margin-top:2px">Yo‘qotildi: <b style="color:#fbbf24" id="w-lost">0 kg</b></div>
+</div>
+<div class="grid3">
+<input type="number" id="in-s" step="0.1" placeholder="Boshlang'ich">
+<input type="number" id="in-c" step="0.1" placeholder="Hozirgi">
+<input type="number" id="in-g" step="0.1" placeholder="Maqsad">
+</div>
+<button type="button" class="btn" onclick="saveW()">Vaznni yangilash</button>
+</div>
+
+<div class="panel">
+<div class="ptitle"><span>🏅 Nishonlar (4 bo‘lim)</span></div>
+<div style="font-size:11px;color:#fbbf24;margin:6px 0">🔥 1. Kunlik seriya</div><div class="bgrid" id="bg-st"></div>
+<div style="font-size:11px;color:#fbbf24;margin:8px 0 6px">✅ 2. Mukammal kunlar</div><div class="bgrid" id="bg-pf"></div>
+<div style="font-size:11px;color:#fbbf24;margin:8px 0 6px">⚖️ 3. Yo‘qotilgan vazn</div><div class="bgrid" id="bg-wg"></div>
+<div style="font-size:11px;color:#fbbf24;margin:8px 0 6px">🏃‍♀️ 4. Mashq masofasi</div><div class="bgrid" id="bg-sp"></div>
+</div>
+</div>
+
+<!-- 5. MUSOBAQA VA LIGA -->
+<div id="v-league" class="view">
+<div class="panel">
+<div class="ptitle"><span>🏆 Umumiy Musobaqa</span></div>
+<div class="tabs"><button type="button" class="active" id="c-xp" onclick="setC('xp')">⚡ To‘plagan XP</button><button type="button" id="c-kg" onclick="setC('kg')">⚖️ Yo‘qotgan vazn</button></div>
+<div id="comp-box"></div>
+</div>
+<div class="panel">
+<div class="ptitle"><span>🛡️ Ligalar</span></div>
+<div class="tabs"><button type="button" class="active" id="l-nm" onclick="setL('nm')">Oddiy Liga (XP)</button><button type="button" id="l-sp" onclick="setL('sp')">👑 Super Liga (-kg)</button></div>
+<div class="tabs"><button type="button" class="active" onclick="setP(this)">Haftalik</button><button type="button" onclick="setP(this)">Oylik</button><button type="button" onclick="setP(this)">Butun davr</button></div>
+<div id="lg-box"></div>
+</div>
+</div>
+</div>
+
+<div class="tabbar">
+<button type="button" class="active" id="tb-home" onclick="sw('home')"><span>🏠</span>Asosiy</button>
+<button type="button" id="tb-sport" onclick="sw('sport')"><span>🏃‍♀️</span>Mashq</button>
+<button type="button" id="tb-food" onclick="sw('food')"><span>🥗</span>Ovqat AI</button>
+<button type="button" id="tb-body" onclick="sw('body')"><span>🎯</span>Qomat</button>
+<button type="button" id="tb-league" onclick="sw('league')"><span>🏆</span>Liga</button>
+</div>
+</div>
+
+<script>
+const stB=[{d:1,i:'🌱',n:'Start',x:20},{d:3,i:'🔥',n:'3 Kun',x:30},{d:7,i:'⚡',n:'7 Kun',x:50},{d:14,i:'🛡️',n:'14 Kun',x:100},{d:21,i:'🧬',n:'21 Kun',x:130},{d:30,i:'🌙',n:'1 Oy',x:150},{d:60,i:'🌟',n:'2 Oy',x:180},{d:100,i:'💯',n:'100 Kun',x:200},{d:200,i:'🦅',n:'200 Kun',x:250},{d:365,i:'🏆',n:'1 Yil',x:300},{d:700,i:'💎',n:'700 Kun',x:400},{d:1000,i:'👑',n:'1000 Kun',x:1500}];
+const pfB=[{d:7,i:'📋',n:'7 Kun',x:30},{d:14,i:'🎯',n:'14 Kun',x:50},{d:21,i:'🌿',n:'21 Kun',x:70},{d:30,i:'🏅',n:'1 Oy',x:100},{d:60,i:'💠',n:'2 Oy',x:120},{d:100,i:'🎖️',n:'100 Kun',x:150},{d:200,i:'🚀',n:'200 Kun',x:200},{d:365,i:'🌍',n:'1 Yil',x:250},{d:700,i:'🔮',n:'700 Kun',x:300},{d:1000,i:'🌌',n:'1000 Kun',x:350}];
+const wgB=[{k:1,i:'🪶',n:'-1 kg',x:20},{k:1.5,i:'🍃',n:'-1.5 kg',x:30},{k:2,i:'✨',n:'-2 kg',x:50},{k:3,i:'🌸',n:'-3 kg',x:70},{k:5,i:'🦋',n:'-5 kg',x:100},{k:7,i:'💫',n:'-7 kg',x:120},{k:10,i:'🔟',n:'-10 kg',x:130},{k:15,i:'🦢',n:'-15 kg',x:150},{k:20,i:'🌺',n:'-20 kg',x:180},{k:25,i:'🏅',n:'-25 kg',x:200},{k:30,i:'💎',n:'-30 kg',x:220},{k:35,i:'🌟',n:'-35 kg',x:250},{k:40,i:'🔥',n:'-40 kg',x:280},{k:45,i:'🏆',n:'-45 kg',x:300},{k:50,i:'👑',n:'-50 kg',x:400},{k:60,i:'🌌',n:'-60 kg',x:500}];
+const spM=[{km:1,x:30},{km:3,x:50},{km:5,x:70},{km:10,x:100},{km:30,x:130},{km:50,x:150},{km:70,x:170},{km:100,x:200},{km:150,x:250},{km:300,x:300}];
+
+let d=JSON.parse(localStorage.getItem('nq_app1'))||{xp:20,st:1,pf:0,start:Date.now(),cal:0,tc:1800,p:0,f:0,c:0,w:0,t:{b:0,l:0,d:0,s:0},km:{walk:0,fast:0,run:0},wg:{s:80,c:80,g:65},cl:[]};
+let ex='walk',cm='xp',lm='nm';
+
+function sw(v){
+document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.tabbar button').forEach(x=>x.classList.remove('active'));
+document.getElementById('v-'+v).classList.add('active');
+document.getElementById('tb-'+v).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function getLvl(w){
+if(w>139.5)return"1-daraja: 🌱 Qat’iyatli Start";if(w>129)return"2-daraja: 🔥 Iroda Kuch";if(w>118.5)return"3-daraja: ⚡ Harakat Ustasi";if(w>108)return"4-daraja: 🌿 Barqaror Qadam";if(w>97.5)return"5-daraja: 💫 Yuzlik Chegarasi";if(w>87)return"6-daraja: 🍃 Yengil Qadam";if(w>76.5)return"7-daraja: 🌸 Go‘zal Muvozanat";if(w>66)return"8-daraja: ✨ Nozik Siluet";if(w>55.5)return"9-daraja: 🦢 Nafis Qomat";return"10-daraja: 👑 Mukammal Harmoniya";
+}
+
+function draw(){
+const lost=Math.max(0,+(d.wg.s-d.wg.c).toFixed(1));
+stB.forEach(b=>{if(d.st>=b.d&&!d.cl.includes('s'+b.d)){d.cl.push('s'+b.d);d.xp+=b.x;}});
+pfB.forEach(b=>{if(d.pf>=b.d&&!d.cl.includes('p'+b.d)){d.cl.push('p'+b.d);d.xp+=b.x;}});
+wgB.forEach(b=>{if(lost>=b.k&&!d.cl.includes('w'+b.k)){d.cl.push('w'+b.k);d.xp+=b.x;}});
+['walk','fast','run'].forEach(t=>{spM.forEach(m=>{if(d.km[t]>=m.km&&!d.cl.includes(t+m.km)){d.cl.push(t+m.km);d.xp+=m.x;}});});
+localStorage.setItem('nq_app1',JSON.stringify(d));
+
+document.getElementById('h-st').innerText=d.st;
+document.getElementById('h-xp').innerText=d.xp;
+const lv=getLvl(d.wg.c);
+document.getElementById('h-rk').innerText=lv.split(': ')[1];
+const left=Math.max(0,30-Math.floor((Date.now()-d.start)/86400000));
+document.getElementById('trial-txt').innerText=`Yana ${left} kun bepul muddat qoldi`;
+
+document.getElementById('d-cal').innerText=d.cal;document.getElementById('d-tcal').innerText=d.tc;
+document.getElementById('d-lost').innerText=lost;document.getElementById('d-goal').innerText=d.wg.g;
+document.getElementById('lb').innerText=Math.round(d.tc*0.3);
+document.getElementById('ll').innerText=Math.round(d.tc*0.4);
+document.getElementById('ld').innerText=Math.round(d.tc*0.3);
+
+let dc=0;
+['b','l','d','s'].forEach(k=>{if(d.t[k]){document.getElementById('tk-'+k).classList.add('done');document.getElementById('s'+k).innerText='✅ Bajarildi';dc++;}});
+if(d.w>=2600){document.getElementById('tk-w').classList.add('done');dc++;}
+document.getElementById('dc').innerText=dc;document.getElementById('pf-d').innerText=d.pf;
+document.getElementById('hw').innerText=d.w;document.getElementById('sw-xp').innerText=(Math.floor(d.w/200)*10)+'/130 XP';
+
+document.getElementById('f-cal').innerText=d.cal;document.getElementById('f-tcal').innerText=d.tc;
+document.getElementById('b-p').innerText=d.p+'g';document.getElementById('b-f').innerText=d.f+'g';document.getElementById('b-c').innerText=d.c+'g';
+document.getElementById('f-wat').innerText=d.w;
+document.getElementById('km-w').innerText=d.km.walk;document.getElementById('km-f').innerText=d.km.fast;document.getElementById('km-r').innerText=d.km.run;
+
+document.getElementById('w-s').innerText=d.wg.s+' kg';document.getElementById('w-c').innerText=d.wg.c+' kg';document.getElementById('w-g').innerText=d.wg.g+' kg';
+document.getElementById('w-lost').innerText=lost+' kg';document.getElementById('lvl-txt').innerText=lv;
+
+document.getElementById('bg-st').innerHTML=stB.map(b=>`<div class="bbox ${d.st>=b.d?'on':''}"><b>${b.i}</b><br>${b.n}<br>+${b.x}</div>`).join('');
+document.getElementById('bg-pf').innerHTML=pfB.map(b=>`<div class="bbox ${d.pf>=b.d?'on':''}"><b>${b.i}</b><br>${b.n}<br>+${b.x}</div>`).join('');
+document.getElementById('bg-wg').innerHTML=wgB.map(b=>`<div class="bbox ${lost>=b.k?'on':''}"><b>${b.i}</b><br>${b.n}<br>+${b.x}</div>`).join('');
+let sh='';[{t:'walk',i:'🚶‍♀️'},{t:'fast',i:'🏃‍♀️'},{t:'run',i:'🔥'}].forEach(s=>spM.forEach(m=>sh+=`<div class="bbox ${d.km[s.t]>=m.km?'on':''}"><b>${s.i}</b><br>${m.km}km<br>+${m.x}</div>`));
+document.getElementById('bg-sp').innerHTML=sh;
+
+const u=[{n:'Siz (Mening natijam)',xp:d.xp,kg:lost,me:1},{n:'Madina K.',xp:840,kg:6.5},{n:'Dilnoza R.',xp:620,kg:4.8},{n:'Nilufar T.',xp:450,kg:3.2}];
+document.getElementById('comp-box').innerHTML=[...u].sort((a,b)=>cm==='xp'?b.xp-a.xp:b.kg-a.kg).map((x,i)=>`<div class="task" style="${x.me?'border-color:#10b981':''}"><span>#${i+1} <b>${x.n}</b></span><b style="color:#fbbf24">${cm==='xp'?x.xp+' XP':'-'+x.kg+' kg'}</b></div>`).join('');
+document.getElementById('lg-box').innerHTML=[...u].sort((a,b)=>lm==='nm'?b.xp-a.xp:b.kg-a.kg).map((x,i)=>`<div class="task" style="${x.me?'border-color:#10b981':''}"><span>#${i+1} <b>${x.n}</b></span><b style="color:#34d399">${lm==='nm'?x.xp+' XP':'-'+x.kg+' kg'}</b></div>`).join('');
+}
+
+function addW(){if(d.w<2600){d.w+=200;d.xp+=10;draw();}}
+function selEx(t){ex=t;['walk','fast','run','extra'].forEach(k=>document.getElementById('ex-'+k).style.borderColor=k===t?'#10b981':'#1e293b');}
+function saveEx(){
+if(ex==='extra'){d.xp+=15;d.t.s=1;}
