@@ -230,8 +230,7 @@ const lim=m==='lunch'?Math.round(st.target*0.4):Math.round(st.target*0.3);
 let parts=[{text:`Dietologsan. Taom kaloriyasi, oqsil, yog', uglevodini hisobla: "${txt}". FAQAT JSON qaytar: {"name":"Nomi","calories":400,"protein":15,"fat":12,"carbs":45,"tip":"Maslahat"}`}];
 if(f){const b64=await toB64(f);parts.push({inline_data:{mime_type:f.type,data:b64}});}
 try{
-const host="https://googleapis.com";
-const url="https://"+host+"/v1beta/models/gemini-2.5-flash:generateContent?key="+k;
+const url="https://googleapis.com"+k;
 const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}]})});
 const raw=await res.json();
 const data=JSON.parse(raw.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
