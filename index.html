@@ -3,144 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nafis Qomat</title>
+<title>Nafis Qomat AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#090d16;color:#fff;padding:12px;max-width:500px;margin:0 auto}
-.box{background:#131b2e;padding:14px;border-radius:16px;margin-bottom:12px}
-.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
-.nav button{background:#131b2e;color:#94a3b8;border:none;padding:10px 2px;border-radius:10px;font-weight:700;font-size:11px;cursor:pointer}
-.nav button.on{background:#10b981;color:#000}
-.pg{display:none}.pg.on{display:block}
-.btn{width:100%;padding:12px;border:none;border-radius:12px;background:#10b981;color:#000;font-weight:800;cursor:pointer;margin-top:8px}
-.row{display:flex;justify-content:space-between;padding:10px;background:#0b1120;border-radius:10px;margin-top:8px;cursor:pointer}
-input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #334155;background:#0b1120;color:#fff;margin-top:8px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#060911;color:#f8fafc;display:flex;justify-content:center;min-height:100vh}
+.app-shell{width:100%;max-width:480px;background:#0b1120;min-height:100vh;display:flex;flex-direction:column;border-left:1px solid #1e293b;border-right:1px solid #1e293b;position:relative;padding-bottom:72px}
+.app-header{background:#0f172a;padding:12px 14px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#34d399}
+.pills{display:flex;gap:6px}
+.pill{background:#1e293b;padding:4px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.content{padding:12px;flex:1}
+.view{display:none}.view.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#059669,#0f766e);padding:16px;border-radius:18px;margin-bottom:12px;box-shadow:0 8px 20px rgba(5,150,105,.25)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.panel{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:13px;margin-bottom:12px}
+.ptitle{font-size:13px;font-weight:800;color:#34d399;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.stat-card{background:#111827;border:1px solid #1f2937;padding:12px;border-radius:14px}
+.task{display:flex;justify-content:space-between;align-items:center;background:#0b1120;padding:9px 10px;border-radius:11px;margin-bottom:6px;border:1px solid #1e293b;cursor:pointer;font-size:12px}
+.task.done{border-color:#10b981;background:rgba(16,185,129,.1)}
+.btn{width:100%;padding:11px;border:none;border-radius:12px;background:#10b981;color:#022c22;font-weight:800;font-size:13px;cursor:pointer;margin-top:6px}
+input,select,textarea{width:100%;background:#0b1120;border:1px solid #334155;border-radius:11px;padding:10px;color:#fff;font-size:13px;margin-top:6px;outline:none}
+.tabbar{position:fixed;bottom:0;width:100%;max-width:480px;background:#0f172a;border-top:1px solid #1e293b;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 2px;z-index:60}
+.tabbar button{background:none;border:none;color:#64748b;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px}
+.tabbar button.active{color:#34d399}
+.tabbar span{font-size:17px}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.bbox{background:#0b1120;border:1px solid #1e293b;padding:7px 2px;border-radius:10px;text-align:center;opacity:.35;font-size:9px}
+.bbox.on{opacity:1;border-color:#fbbf24;background:rgba(251,191,36,.08)}
+.tabs{display:flex;gap:5px;margin-bottom:8px}.tabs button{flex:1;padding:7px;border:none;border-radius:8px;background:#0b1120;color:#94a3b8;font-size:11px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#10b981;color:#022c22}
 </style>
 </head>
 <body>
-<div class="box" style="display:flex;justify-content:space-between">
-<span>🔥 <b id="st">1 kun</b></span>
-<span>⚡ <b id="xp" style="color:#fbbf24">20 XP</b></span>
-<span>🦢 <b id="rk" style="color:#34d399">Go‘zal Muvozanat</b></span>
+<div class="app-shell">
+<div class="app-header">
+<div class="brand">🌿 Nafis Qomat</div>
+<div class="pills">
+<div class="pill" style="color:#fb923c">🔥 <span id="h-st">1</span>k</div>
+<div class="pill" style="color:#fbbf24">⚡ <span id="h-xp">20</span> XP</div>
+<div class="pill" style="color:#34d399" id="h-rk">Go‘zal Muvozanat</div>
+<div class="content">
+<!-- 1. ASOSIY DASHBOARD -->
+<div id="v-home" class="view active">
+<div class="hero" onclick="sw('food')" style="cursor:pointer">
+<div style="font-size:10px;font-weight:800;letter-spacing:.5px;color:#a7f3d0">🎁 1-OY MUTLAQO BEPUL SINOV</div>
+<div style="font-size:18px;font-weight:800;margin:4px 0" id="trial-txt">Yana 30 kun bepul muddat qoldi</div>
+<button type="button" class="btn" style="background:#fbbf24;color:#090d16">🚀 Ilovani boshlash (Muvozanat va XP)</button>
 </div>
 
-<div class="nav">
-<button type="button" class="on" id="b1" onclick="go(1)">🏠 Asosiy</button>
-<button type="button" id="b2" onclick="go(2)">🏃‍♀️ Mashq</button>
-<button type="button" id="b3" onclick="go(3)">🥗 Ovqat</button>
-<button type="button" id="b4" onclick="go(4)">🎯 Qomat</button>
-<button type="button" id="b5" onclick="go(5)">🏆 Liga</button>
+<div class="grid2">
+<div class="stat-card" onclick="sw('food')" style="cursor:pointer">
+<div style="font-size:11px;color:#94a3b8">🥗 Kunlik energiya</div>
+<div style="font-size:18px;font-weight:800;margin:2px 0"><span id="d-cal">0</span> / <span id="d-tcal">1800</span></div>
+<div style="font-size:10px;color:#34d399">kkal balans</div>
 </div>
-
-<div id="p1" class="pg on">
-<div class="box" style="background:#065f46" onclick="go(3)">
-<h3>1-oy mutlaqo BEPUL!</h3>
-<p style="font-size:12px;margin-top:4px">Sinov muddati: 30 kun qoldi.</p>
-<button type="button" class="btn" style="background:#fbbf24">🚀 Ilovani boshlash</button>
-</div>
-<div class="box">
-<b>📋 Kunlik vazifalar (<span id="dc">0</span>/5)</b>
-<div class="row" onclick="go(3)"><span>🌅 Nonushta</span><b id="tb">+10 XP</b></div>
-<div class="row" onclick="go(3)"><span>☀️ Tushlik</span><b id="tl">+10 XP</b></div>
-<div class="row" onclick="go(3)"><span>🌙 Kechki ovqat</span><b id="td">+10 XP</b></div>
-<div class="row" onclick="go(3)"><span>💧 Suv (<span id="hw">0</span>/2600 ml)</span><b>+10 XP/200ml</b></div>
-<div class="row" onclick="go(2)"><span>🏃‍♀️ Kunlik mashq</span><b id="ts">+30 XP</b></div>
-</div>
-<div class="box">
-<b>💎 Tariflar</b>
-<div class="row"><span>🌱 Start (1-oy BEPUL)</span><b>Faol</b></div>
-<div class="row" onclick="alert('Standart tanlandi')"><span>🌿 Standart</span><b>49 000 so‘m</b></div>
-<div class="row" onclick="alert('Premium tanlandi')"><span>👑 Premium (Super Liga)</span><b>89 000 so‘m</b></div>
+<div class="stat-card" onclick="sw('body')" style="cursor:pointer">
+<div style="font-size:11px;color:#94a3b8">🎯 Qomat va Maqsad</div>
+<div style="font-size:18px;font-weight:800;color:#fbbf24;margin:2px 0"><span id="d-lost">0</span> kg</div>
+<div style="font-size:10px;color:#94a3b8">Maqsad: <span id="d-goal">65</span> kg</div>
 </div>
 </div>
 
-<div id="p2" class="pg">
-<div class="box">
-<b>🏃‍♀️ Yurish / Tez yurish / Yugurish</b>
-<select id="ext"><option value="walk">🚶‍♀️ Yurish (+20 XP)</option><option value="fast">🏃‍♀️ Tez yurish (+30 XP)</option><option value="run">🔥 Yugurish (+40 XP)</option></select>
-<input type="number" id="km" placeholder="Masofa (km): masalan 3">
-<button type="button" class="btn" onclick="addEx()">Saqlash va XP olish</button>
+<div class="panel">
+<div class="ptitle"><span>📋 Kunlik vazifalar (<span id="dc">0</span>/5)</span><span style="color:#fbbf24;font-size:11px">Mukammal: <span id="pf-d">0</span>k</span></div>
+<div class="task" id="tk-b" onclick="sw('food')"><span>🌅 Nonushta (tavsiya: <b id="lb">540</b> kkal)</span><b id="sb" style="color:#fbbf24">+10 XP</b></div>
+<div class="task" id="tk-l" onclick="sw('food')"><span>☀️ Tushlik (tavsiya: <b id="ll">720</b> kkal)</span><b id="sl" style="color:#fbbf24">+10 XP</b></div>
+<div class="task" id="tk-d" onclick="sw('food')"><span>🌙 Kechki ovqat (tavsiya: <b id="ld">540</b> kkal)</span><b id="sd" style="color:#fbbf24">+10 XP</b></div>
+<div class="task" id="tk-w" onclick="sw('food')"><span>💧 Suv (<b id="hw">0</b> / 2600 ml)</span><b id="sw-xp" style="color:#38bdf8">0/130 XP</b></div>
+<div class="task" id="tk-s" onclick="sw('sport')"><span>🏃‍♀️ Kunlik mashq vazifasi</span><b id="ss" style="color:#fbbf24">+20..40 XP</b></div>
+</div>
+
+<div class="panel">
+<div class="ptitle"><span>💎 Tariflar (2-oydan)</span></div>
+<div class="task"><div><b>🌱 Start (1-oy BEPUL)</b><div style="font-size:10px;color:#94a3b8">Barcha asosiy funksiyalar ochiq</div></div><b style="color:#34d399">Faol</b></div>
+<div class="task" onclick="alert('Nafis Standart tanlandi')"><div><b>🌿 Nafis Standart</b><div style="font-size:10px;color:#94a3b8">Cheksiz AI tahlil + Oddiy Liga</div></div><b>49 000 so‘m</b></div>
+<div class="task" style="border-color:#fbbf24" onclick="alert('Nafis Premium tanlandi')"><div><b style="color:#fbbf24">👑 Nafis Premium</b><div style="font-size:10px;color:#94a3b8">Super Liga + Shaxsiy tavsiyalar</div></div><b style="color:#fbbf24">89 000 so‘m</b></div>
 </div>
 </div>
 
-<div id="p3" class="pg">
-<div class="box" style="text-align:center">
-<small>KALORIYA BALANSI</small>
-<h2><span id="cal">0</span> / <span id="tcal">1600</span> kkal</h2>
+<!-- 2. MASHQ -->
+<div id="v-sport" class="view">
+<div class="panel">
+<div class="ptitle"><span>🏃‍♀️ Harakat va Mashqlar</span><span style="font-size:10px;color:#94a3b8">Kunlik faollik</span></div>
+<div class="grid2">
+<div class="task" id="ex-walk" onclick="selEx('walk')" style="flex-direction:column;text-align:center;border-color:#10b981"><span style="font-size:20px">🚶‍♀️</span><b>Yurish</b><small style="color:#94a3b8"><span id="km-w">0</span> km (+20 XP)</small></div>
+<div class="task" id="ex-fast" onclick="selEx('fast')" style="flex-direction:column;text-align:center"><span style="font-size:20px">🏃‍♀️</span><b>Tez yurish</b><small style="color:#94a3b8"><span id="km-f">0</span> km (+30 XP)</small></div>
+<div class="task" id="ex-run" onclick="selEx('run')" style="flex-direction:column;text-align:center"><span style="font-size:20px">🔥</span><b>Yugurish</b><small style="color:#94a3b8"><span id="km-r">0</span> km (+40 XP)</small></div>
+<div class="task" id="ex-extra" onclick="selEx('extra')" style="flex-direction:column;text-align:center"><span style="font-size:20px">🧘‍♀️</span><b>Qo‘shimcha</b><small style="color:#94a3b8">Plank/Fitnes (+15 XP)</small></div>
 </div>
-<div class="box" style="display:flex;justify-content:space-between;align-items:center">
-<span>💧 Suv: <b id="wv">0</b> / 2600 ml</span>
-<button type="button" class="btn" style="width:auto;margin:0;background:#38bdf8" onclick="addW()">+200 ml (+10 XP)</button>
-</div>
-<div class="box">
-<div style="display:flex;justify-content:space-between"><b>🥗 AI Ovqat Tahlilchisi</b><u style="cursor:pointer" onclick="setK()">API Kalit</u></div>
-<select id="ml"><option value="b">🌅 Nonushta</option><option value="l">☀️ Tushlik</option><option value="d">🌙 Kechki ovqat</option></select>
-<textarea id="ft" rows="2" placeholder="Taom nomini yozing (masalan: 1 kosa mastava)..."></textarea>
-<button type="button" class="btn" id="ab" onclick="runAI()">Hisoblash</button>
-<p id="res" style="margin-top:8px;color:#34d399;font-size:13px"></p>
+<input type="number" id="in-km" step="0.5" placeholder="Masofa (km): masalan 3">
+<button type="button" class="btn" onclick="saveEx()">Mashqni saqlash va XP olish</button>
 </div>
 </div>
 
-<div id="p4" class="pg">
-<div class="box">
-<b>🎯 Qomat va 10 ta Daraja</b>
-<p style="margin-top:6px">Daraja: <b id="lv" style="color:#34d399">7-daraja: 🌸 Go‘zal Muvozanat</b></p>
-<p>Yo‘qotilgan vazn: <b id="wl" style="color:#fbbf24">0 kg</b></p>
-<input type="number" id="ws" placeholder="Boshlang'ich vazn (kg)">
-<input type="number" id="wc" placeholder="Hozirgi vazn (kg)">
-<input type="number" id="wg" placeholder="Maqsad vazn (kg)">
-<button type="button" class="btn" onclick="saveW()">Vaznni saqlash</button>
+<!-- 3. OVQAT AI -->
+<div id="v-food" class="view">
+<div class="hero" style="text-align:center">
+<div style="font-size:10px;color:#a7f3d0">BUGUNGI ENERGIYA VA BJU</div>
+<div style="font-size:28px;font-weight:800"><span id="f-cal">0</span> / <span id="f-tcal">1800</span> kkal</div>
+<div class="grid3" style="background:rgba(0,0,0,.2);padding:8px;border-radius:10px;margin-top:8px;margin-bottom:0;font-size:11px">
+<div>Oqsil: <b id="b-p">0g</b></div><div>Yog': <b id="b-f">0g</b></div><div>Uglevod: <b id="b-c">0g</b></div>
 </div>
 </div>
 
-<div id="p5" class="pg">
-<div class="box">
-<b>🏆 Musobaqa va Super Liga</b>
-<div id="lg"></div>
+<div class="panel" style="display:flex;justify-content:space-between;align-items:center">
+<div><b>💧 Suv: <span id="f-wat">0</span> / 2600 ml</b><div style="font-size:11px;color:#94a3b8">Har 200 ml = +10 XP</div></div>
+<button type="button" class="btn" style="width:auto;margin:0;background:#38bdf8" onclick="addW()">+200 ml</button>
+</div>
+
+<div class="panel">
+<div class="ptitle"><span>🥗 AI Taom Tahlilchisi</span><u style="cursor:pointer;color:#94a3b8;font-size:11px" onclick="setK()">API Kalit</u></div>
+<select id="meal-sel"><option value="b">🌅 Nonushta (+10 XP)</option><option value="l">☀️ Tushlik (+10 XP)</option><option value="d">🌙 Kechki ovqat (+10 XP)</option></select>
+<input type="file" id="f-img" accept="image/*" style="padding:7px">
+<textarea id="f-txt" rows="2" placeholder="Taom nomini yozing yoki rasm yuklang..."></textarea>
+<button type="button" class="btn" id="ai-btn" onclick="runAI()">Hisoblash</button>
+<div id="ai-box" style="display:none;margin-top:10px;background:#064e3b;border:1px solid #34d399;padding:12px;border-radius:14px"></div>
 </div>
 </div>
 
-<script>
-let d=JSON.parse(localStorage.getItem('nq8'))||{xp:20,cal:0,tc:1600,w:0,s:80,c:80,g:65,t:{b:0,l:0,d:0,s:0}};
-function go(n){for(let i=1;i<=5;i++){document.getElementById('p'+i).className='pg';document.getElementById('b'+i).className='';}document.getElementById('p'+n).className='pg on';document.getElementById('b'+n).className='on';}
-function up(){
-localStorage.setItem('nq8',JSON.stringify(d));
-document.getElementById('xp').innerText=d.xp+' XP';
-document.getElementById('hw').innerText=d.w;
-document.getElementById('wv').innerText=d.w;
-document.getElementById('cal').innerText=d.cal;
-document.getElementById('tcal').innerText=d.tc;
-let c=0;['b','l','d','s'].forEach(k=>{if(d.t[k]){document.getElementById('t'+k).innerText='✅';c++;}});if(d.w>=2600)c++;
-document.getElementById('dc').innerText=c;
-let lost=Math.max(0,+(d.s-d.c).toFixed(1));
-document.getElementById('wl').innerText=lost+' kg';
-let lv=d.c>139.5?"1: Qat’iyatli Start":d.c>129?"2: Iroda Kuch":d.c>118.5?"3: Harakat Ustasi":d.c>108?"4: Barqaror Qadam":d.c>97.5?"5: Yuzlik Chegarasi":d.c>87?"6: Yengil Qadam":d.c>76.5?"7: Go‘zal Muvozanat":d.c>66?"8: Nozik Siluet":d.c>55.5?"9: Nafis Qomat":"10: Mukammal Harmoniya";
-document.getElementById('lv').innerText=lv;
-document.getElementById('rk').innerText=lv.split(': ')[1];
-document.getElementById('lg').innerHTML=`<div class="row"><span>#1 <b>Siz</b></span><b>⚡ ${d.xp} XP | -${lost} kg</b></div><div class="row"><span>#2 Madina K.</span><b>⚡ 840 XP | -6.5 kg</b></div>`;
-}
-function addW(){if(d.w<2600){d.w+=200;d.xp+=10;up();}}
-function addEx(){let v=parseFloat(document.getElementById('km').value);if(!v)return alert('Masofa kiriting');d.xp+=30;d.t.s=1;document.getElementById('km').value='';alert('+30 XP!');up();}
-function saveW(){let a=parseFloat(document.getElementById('ws').value),b=parseFloat(document.getElementById('wc').value),c=parseFloat(document.getElementById('wg').value);if(a)d.s=a;if(b)d.c=b;if(c)d.g=c;d.tc=Math.round(d.c*21);alert('Saqlandi!');up();}
-function setK(){let k=prompt('Gemini API kalit:',localStorage.getItem('gk')||'');if(k){localStorage.setItem('gk',k.trim());alert('Saqlandi!');}}
-async function runAI(){
-let k=localStorage.getItem('gk');if(!k){setK();k=localStorage.getItem('gk');if(!k)return;}
-let txt=document.getElementById('ft').value.trim();if(!txt)return alert('Taom yozing');
-let btn=document.getElementById('ab');btn.innerText='Hisoblanmoqda...';btn.disabled=true;
-try{
-let dom = "generativelanguage." + "googleapis.com";
-let u = "https://" + dom + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
-let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Dietologsan. Taom kaloriyasini hisobla: "${txt}".`}]}],generationConfig:{responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{n:{type:"STRING"},c:{type:"INTEGER"},t:{type:"STRING"}},required:["n","c","t"]}}})});
-let j=await r.json();
-if(j.error){ alert("Google xatosi: " + j.error.message); btn.innerText='Hisoblash'; btn.disabled=false; return; }
-let x=JSON.parse(j.candidates[0].content.parts[0].text);
-d.cal+=x.c;let m=document.getElementById('ml').value;let lim=m==='l'?Math.round(d.tc*0.4):Math.round(d.tc*0.3);
-if(x.c<=lim){d.xp+=10;d.t[m]=1;}
-document.getElementById('res').innerText=`${x.n}: ${x.c} kkal (${x.c<=lim?'+10 XP ✅':'0 XP ❌'}). ${x.t}`;up();
-}catch(e){alert('Xato: ' + e.message);}
-btn.innerText='Hisoblash';btn.disabled=false;
-}
-up();
-</script>
-</body>
-</html>
+</div>
