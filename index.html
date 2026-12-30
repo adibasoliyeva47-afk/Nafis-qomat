@@ -566,14 +566,15 @@ const log = document.getElementById('chat-log');
 log.innerHTML += `<div style="margin-top:6px;text-align:right"><b>Siz:</b> ${q}</div>`;
 document.getElementById('chat-in').value = '';
 try {
-const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-2.5-flash:generateContent?key=", k].join("");
+const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-3.5-flash-lite:generateContent?key=", k].join("");
+
 const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Sen o'zbek tilida gapiruvchi professional dietologsan. Qisqa va aniq javob ber: ${q}` }] }] }) });
 const j = await r.json();
 const ans = j.candidates.shift().content.parts.shift().text;
 st.dietCount += 1; save();
 log.innerHTML += `<div style="margin-top:6px;color:#059669"><b>🩺 AI Dietolog:</b> ${ans}</div>`;
 log.scrollTop = log.scrollHeight;
-} catch (e)catch (e) { alert("Xato: " + e.message); } 
+} catch (e) { alert("Xato: " + e.message); } 
 
 function voiceChat() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
