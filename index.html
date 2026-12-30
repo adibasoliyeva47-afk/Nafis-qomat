@@ -126,16 +126,19 @@ function setK(){let k=prompt('Gemini API kalit:',localStorage.getItem('gk')||'')
 async function runAI(){
 let k=localStorage.getItem('gk');if(!k){setK();k=localStorage.getItem('gk');if(!k)return;}
 let txt=document.getElementById('ft').value.trim();if(!txt)return alert('Taom yozing');
-let btn=document.getElementById('ab');btn.innerText='...';
+let btn=document.getElementById('ab');btn.innerText='Hisoblanmoqda...';btn.disabled=true;
 try{
-let u = ["https://googleapis.com", "v1beta", "models", "gemini-2.5-flash:generateContent?key=" + k].join("/");
-let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Kaloriya hisobla: "${txt}". FAQAT JSON: {"n":"Nomi","c":350,"t":"Maslahat"}`}]}]})});
-let j=await r.json();let x=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
+let dom = "generativelanguage." + "googleapis.com";
+let u = "https://" + dom + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + k;
+let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Dietologsan. Taom kaloriyasini hisobla: "${txt}". FAQAT JSON qaytar: {"n":"Taom nomi","c":350,"t":"Qisqa maslahat"}`}]}]})});
+let j=await r.json();
+if(j.error){ alert("Google xatosi: " + j.error.message); btn.innerText='Hisoblash'; btn.disabled=false; return; }
+let x=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
 d.cal+=x.c;let m=document.getElementById('ml').value;let lim=m==='l'?Math.round(d.tc*0.4):Math.round(d.tc*0.3);
 if(x.c<=lim){d.xp+=10;d.t[m]=1;}
 document.getElementById('res').innerText=`${x.n}: ${x.c} kkal (${x.c<=lim?'+10 XP ✅':'0 XP ❌'}). ${x.t}`;up();
-}catch(e){alert('API kalitni tekshiring');}
-btn.innerText='Hisoblash';
+}catch(e){alert('Xato: ' + e.message);}
+btn.innerText='Hisoblash';btn.disabled=false;
 }
 up();
 </script>
