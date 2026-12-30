@@ -409,11 +409,113 @@ function addLog(txt, hpAdd) {
 }
 
 function render() {
-  const lost = Math.max(0, +(st.wStart - st.wCurr).toFixed(1));
-  const lvl = getLvl(st.wCurr);
-  document.getElementById('top-st').innerText = st.streak;
+  function loadYT() {
+const url = document.getElementById('yt-url').value.trim();
+const m = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+if (!m) return alert("To‘g‘ri YouTube video ssilkasini kiriting!");
+const id = m.pop();
+const src = "https://" + "https://youtube.com" + id;
+document.getElementById('yt-box').innerHTML = `<iframe width="100%" height="210" style="border-radius:14px;border:none" src="${src}" allowfullscreen></iframe><button type="button" class="btn" onclick="addLog('Video mashq bajarildi',15);save()">✅ Video mashqni bajardim (+15 HP)</button>`;
+}
 
-</div>
+function copyRef() {
+const inp = document.getElementById('ref-link');
+inp.select(); navigator.clipboard.writeText(inp.value);
+st.friends.push("Do‘st #" + (st.friends.length + 1));
+addLog("Do‘st taklif qilindi", 30);
+alert("Taklif havolasi nusxalandi!");
+save();
+}
+
+function rateApp() {
+if (!st.rated) { st.rated = true; addLog("Ilova baholandi ⭐", 20); save(); }
+alert("Rahmat! Sizga +20 HP va 'Ilova Baholovchisi' nishoni berildi!");
+}
+
+function sendFeed() {
+const t = document.getElementById('fb-txt').value.trim();
+if (!t) return alert("Fikringizni yozing!");
+if (!st.fed) { st.fed = true; addLog("Fikr bildirildi 💬", 30); save(); }
+document.getElementById('fb-txt').value = '';
+alert("Fikringiz qabul qilindi! +30 HP va 'G‘oya Muallifi' nishoni berildi!");
+}
+
+function buyPl(p) { alert(p + " tarifini faollashtirish uchun so‘rov yuborildi!"); }
+function setKey() { const k = prompt("Gemini API kalit:", localStorage.getItem('gk') || ''); if (k) localStorage.setItem('gk', k.trim()); }
+function toB(f) { return new Promise(r => { const fr = new FileReader(); fr.readAsDataURL(f); fr.onload = () => r(fr.result.split(',').pop()); }); }
+
+async function calcMeal() {
+let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+const txt = document.getElementById('meal-txt').value.trim(), img = document.getElementById('meal-img').files.item(0);
+if (!txt && !img) return alert("Taom nomini yozing yoki rasm yuklang!");
+const btn = document.getElementById('meal-btn'); btn.innerText = "Hisoblanmoqda..."; btn.disabled = true;
+let parts = [{ text: `Taom kaloriyasini hisobla: "${txt}".` }];
+if (img) parts.push({ inline_data: { mime_type: img.type, data: await toB(img) } });
+try {
+const u = "https://" + "https://googleapis.com" + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
+const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { n: { type: "STRING" }, c: { type: "INTEGER" } }, required: ["n", "c"] } } }) });
+const j = await r.json();
+const cand = j.candidates.shift();
+const x = JSON.parse(cand.content.parts.shift().text);
+st.cal += x.c;
+const m = document.getElementById('meal-t').value;
+const lim = m === 'l' ? Math.round(st.tCal * 0.4) : Math.round(st.tCal * 0.3);
+const ok = x.c <= lim;
+if (ok && !st.meals[m]) { st.meals[m] = true; addLog(`Ovqat tahlili (${x.n})`, 10); }
+save();
+const out = document.getElementById('meal-out'); out.style.display = 'block';
+out.innerHTML = `<b>🥗 ${x.n}</b> — <b>${x.c} kkal</b> (${ok ? '+10 HP ✅' : 'Me\'yordan oshdi ❌'})`;
+} catch (e) { alert("API kalitni tekshiring!"); }
+btn.innerText = "Kaloriya hisoblash"; btn.disabled = false;
+}
+
+async function calcFreeEx() {
+let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+const txt = document.getElementById('free-ex').value.trim(); if (!txt) return alert("Mashqni yozing!");
+const btn = document.getElementById('fex-btn'); btn.innerText = "AI hisoblamoqda..."; btn.disabled = true;
+try {
+const u = "https://" + "https://googleapis.com" + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
+const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Quyidagi jismoniy mashqda sarflangan kaloriyani hisobla: "${txt}".` }] }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { c: { type: "INTEGER" } }, required: ["c"] } } }) });
+const j = await r.json();
+const cand = j.candidates.shift();
+const x = JSON.parse(cand.content.parts.shift().text);
+const hp = Math.floor(x.c / 20) * 5;
+if (hp > 0) addLog(`Erkin mashq (${x.c} kkal)`, hp);
+save();
+document.getElementById('fex-out').innerText = `🔥 Sarflandi: ${x.c} kkal • Olindi: +${hp} HP!`;
+} catch (e) { alert("API kalitni tekshiring!"); }
+btn.innerText = "Kaloriya va HP hisoblash"; btn.disabled = false;
+}
+
+async function askDiet() {
+if (!st.plan.includes('Premium')) return alert("AI Dietolog chat faqat 'Nafis qomat premium' tarifida ishlaydi!");
+let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+const q = document.getElementById('chat-in').value.trim(); if (!q) return;
+const log = document.getElementById('chat-log');
+log.innerHTML += `<div style="margin-top:6px;text-align:right"><b>Siz:</b> ${q}</div>`;
+document.getElementById('chat-in').value = '';
+try {
+const u = "https://" + "https://googleapis.com" + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
+const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Sen o'zbek tilida gapiruvchi professional dietologsan. Qisqa va aniq javob ber: ${q}` }] }] }) });
+const j = await r.json();
+const ans = j.candidates.shift().content.parts.shift().text;
+st.dietCount += 1; save();
+log.innerHTML += `<div style="margin-top:6px;color:#059669"><b>🩺 AI Dietolog:</b> ${ans}</div>`;
+log.scrollTop = log.scrollHeight;
+} catch (e) { alert("Xatolik!"); }
+}
+
+function voiceChat() {
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) return alert("Brauzeringiz ovozli kiritishni qo‘llab-quvvatlamaydi (Chrome'dan kiring).");
+const rec = new SR(); rec.lang = 'uz-UZ';
+rec.onresult = e => { document.getElementById('chat-in').value = e.results.item(0).item(0).transcript; askDiet(); };
+rec.start();
+}
+
+render();
 </script>
 </body>
+</html>
+
 </html>
