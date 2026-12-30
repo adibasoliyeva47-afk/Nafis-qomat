@@ -128,7 +128,7 @@ let k=localStorage.getItem('gk');if(!k){setK();k=localStorage.getItem('gk');if(!
 let txt=document.getElementById('ft').value.trim();if(!txt)return alert('Taom yozing');
 let btn=document.getElementById('ab');btn.innerText='...';
 try{
-let u=['https:','','https://googleapis.com','v1beta','models','gemini-2.5-flash:generateContent?key='+k].join('/');
+let u = "https://generativelanguage." + "https://googleapis.com" + k;
 let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Kaloriya hisobla: "${txt}". FAQAT JSON: {"n":"Nomi","c":350,"t":"Maslahat"}`}]}]})});
 let j=await r.json();let x=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
 d.cal+=x.c;let m=document.getElementById('ml').value;let lim=m==='l'?Math.round(d.tc*0.4):Math.round(d.tc*0.3);
