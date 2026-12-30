@@ -452,7 +452,7 @@ const btn = document.getElementById('meal-btn'); btn.innerText = "Hisoblanmoqda.
 let parts = [{ text: `Taom kaloriyasini hisobla: "${txt}".` }];
 if (img) parts.push({ inline_data: { mime_type: img.type, data: await toB(img) } });
 try {
-const u = const u = "https://generativelanguage." + "https://googleapis.com" + k;
+const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-2.5-flash:generateContent?key=", k].join("");
 const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { n: { type: "STRING" }, c: { type: "INTEGER" } }, required: ["n", "c"] } } }) });
 const j = await r.json();
 const cand = j.candidates.shift();
