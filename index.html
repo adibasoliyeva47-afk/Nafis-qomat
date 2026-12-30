@@ -130,10 +130,10 @@ let btn=document.getElementById('ab');btn.innerText='Hisoblanmoqda...';btn.disab
 try{
 let dom = "generativelanguage." + "googleapis.com";
 let u = "https://" + dom + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
-let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Dietologsan. Taom kaloriyasini hisobla: "${txt}". FAQAT JSON qaytar: {"n":"Taom nomi","c":350,"t":"Qisqa maslahat"}`}]}]})});
+let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Dietologsan. Taom kaloriyasini hisobla: "${txt}".`}]}],generationConfig:{responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{n:{type:"STRING"},c:{type:"INTEGER"},t:{type:"STRING"}},required:["n","c","t"]}}})});
 let j=await r.json();
 if(j.error){ alert("Google xatosi: " + j.error.message); btn.innerText='Hisoblash'; btn.disabled=false; return; }
-let x=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim());
+let x=JSON.parse(j.candidates[0].content.parts[0].text);
 d.cal+=x.c;let m=document.getElementById('ml').value;let lim=m==='l'?Math.round(d.tc*0.4):Math.round(d.tc*0.3);
 if(x.c<=lim){d.xp+=10;d.t[m]=1;}
 document.getElementById('res').innerText=`${x.n}: ${x.c} kkal (${x.c<=lim?'+10 XP ✅':'0 XP ❌'}). ${x.t}`;up();
