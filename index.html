@@ -523,7 +523,7 @@ const btn = document.getElementById('meal-btn'); btn.innerText = "Hisoblanmoqda.
 let parts = [{ text: `Taom kaloriyasini hisobla: "${txt}".` }];
 if (img) parts.push({ inline_data: { mime_type: img.type, data: await toB(img) } });
 try {
-const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-2.5-flash:generateContent?key=", k].join("");
+const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-3.5-flash-lite:generateContent?key=", k].join("");
 const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { n: { type: "STRING" }, c: { type: "INTEGER" } }, required: ["n", "c"] } } }) });
 const j = await r.json();
 const cand = j.candidates.shift();
@@ -573,8 +573,7 @@ const ans = j.candidates.shift().content.parts.shift().text;
 st.dietCount += 1; save();
 log.innerHTML += `<div style="margin-top:6px;color:#059669"><b>🩺 AI Dietolog:</b> ${ans}</div>`;
 log.scrollTop = log.scrollHeight;
-} catch (e) { alert("Xatolik!"); }
-}
+} catch (e)catch (e) { alert("Xato: " + e.message); } 
 
 function voiceChat() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
