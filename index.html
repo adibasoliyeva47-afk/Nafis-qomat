@@ -129,7 +129,7 @@ let txt=document.getElementById('ft').value.trim();if(!txt)return alert('Taom yo
 let btn=document.getElementById('ab');btn.innerText='Hisoblanmoqda...';btn.disabled=true;
 try{
 let dom = "generativelanguage." + "googleapis.com";
-let u = "https://" + dom + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + k;
+let u = "https://" + dom + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
 let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Dietologsan. Taom kaloriyasini hisobla: "${txt}". FAQAT JSON qaytar: {"n":"Taom nomi","c":350,"t":"Qisqa maslahat"}`}]}]})});
 let j=await r.json();
 if(j.error){ alert("Google xatosi: " + j.error.message); btn.innerText='Hisoblash'; btn.disabled=false; return; }
