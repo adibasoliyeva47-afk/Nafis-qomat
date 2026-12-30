@@ -7,7 +7,7 @@
     <script src="https://telegram.org"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background-color: #090d16; color: #f8fafc; padding: 12px; padding-bottom: 40px; max-width: 600px; margin: 0 auto; }
+        body { background-color: #090d16; color: #f8fafc; padding: 12px; padding-bottom: 40px; max-width: 650px; margin: 0 auto; }
         .top-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #131b2e; border: 1px solid #1e293b; padding: 10px; border-radius: 16px; margin-bottom: 10px; }
         .stat-item { display: flex; align-items: center; gap: 6px; }
         .stat-icon { font-size: 20px; }
@@ -17,21 +17,23 @@
         .gold { color: #fbbf24; }
         .emerald { color: #34d399; }
         .top-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #131b2e; border: 1px solid #1e293b; padding: 6px; border-radius: 14px; margin-bottom: 14px; position: sticky; top: 6px; z-index: 100; }
-        .nav-item { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; padding: 6px 2px; border-radius: 10px; cursor: pointer; }
+        .nav-item { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; padding: 7px 2px; border-radius: 10px; cursor: pointer; }
         .nav-item.active { background: #10b981; color: #022c22; }
         .nav-ico { font-size: 16px; }
         .page { display: none; }
         .page.active { display: block; }
-        .promo-banner { background: linear-gradient(135deg, #065f46 0%, #0f766e 100%); border: 1px solid #10b981; padding: 14px; border-radius: 18px; margin-bottom: 14px; }
-        .promo-tag { background: rgba(255,255,255,0.2); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 8px; display: inline-block; margin-bottom: 4px; }
-        .promo-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: #fff; }
-        .promo-desc { font-size: 12px; color: #d1fae5; line-height: 1.4; }
+        .promo-banner { background: linear-gradient(135deg, #065f46 0%, #0f766e 100%); border: 2px solid #34d399; padding: 16px; border-radius: 20px; margin-bottom: 14px; cursor: pointer; transition: 0.2s; }
+        .promo-banner:hover { transform: scale(1.01); }
+        .promo-tag { background: rgba(255,255,255,0.2); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-block; margin-bottom: 6px; }
+        .promo-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+        .promo-desc { font-size: 12px; color: #d1fae5; line-height: 1.4; margin-bottom: 10px; }
+        .start-btn-inline { background: #fbbf24; color: #090d16; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; width: 100%; }
         .card { background: #131b2e; border: 1px solid #1e293b; padding: 14px; border-radius: 18px; margin-bottom: 14px; }
         .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .card-title { font-size: 15px; font-weight: 700; color: #34d399; }
         .sub-text { font-size: 12px; color: #94a3b8; line-height: 1.4; }
-        .task-row { display: flex; justify-content: space-between; align-items: center; padding: 9px; background: #0b1120; border-radius: 12px; margin-bottom: 7px; border: 1px solid #1e293b; }
-        .task-row.done { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+        .task-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0b1120; border-radius: 12px; margin-bottom: 8px; border: 1px solid #1e293b; cursor: pointer; }
+        .task-row.done { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
         .task-left { display: flex; align-items: center; gap: 8px; }
         .task-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #1e293b; color: #fbbf24; }
         .task-row.done .task-badge { background: #10b981; color: #022c22; }
@@ -70,32 +72,31 @@
     <div class="top-bar">
         <div class="stat-item"><span class="stat-icon">🔥</span><div><div class="stat-label">Seriya</div><div class="stat-val orange" id="top-streak">1 kun</div></div></div>
         <div class="stat-item"><span class="stat-icon">⚡</span><div><div class="stat-label">Jami XP</div><div class="stat-val gold" id="top-xp">20 XP</div></div></div>
-        <div class="stat-item"><span class="stat-icon">🦢</span><div><div class="stat-label">Maqom</div><div class="stat-val emerald" id="top-rank">Boshlovchi</div></div></div>
+        <div class="stat-item"><span class="stat-icon">🦢</span><div><div class="stat-label">Maqom</div><div class="stat-val emerald" id="top-rank">Go‘zal Muvozanat</div></div></div>
     </div>
 
     <div class="top-nav">
-        <button class="nav-item active" onclick="goPage('home', this)"><span class="nav-ico">🏠</span>Asosiy</button>
-        <button class="nav-item" onclick="goPage('sport', this)"><span class="nav-ico">🏃‍♀️</span>Mashq</button>
-        <button class="nav-item" onclick="goPage('food', this)"><span class="nav-ico">🥗</span>Ovqat AI</button>
-        <button class="nav-item" onclick="goPage('body', this)"><span class="nav-ico">🎯</span>Qomat</button>
-        <button class="nav-item" onclick="goPage('league', this)"><span class="nav-ico">🏆</span>Liga</button>
+        <button class="nav-item active" id="nav-home" onclick="goPage('home')"><span class="nav-ico">🏠</span>Asosiy</button>
+        <button class="nav-item" id="nav-sport" onclick="goPage('sport')"><span class="nav-ico">🏃‍♀️</span>Mashq</button>
+        <button class="nav-item" id="nav-food" onclick="goPage('food')"><span class="nav-ico">🥗</span>Ovqat AI</button>
+        <button class="nav-item" id="nav-body" onclick="goPage('body')"><span class="nav-ico">🎯</span>Qomat</button>
+        <button class="nav-item" id="nav-league" onclick="goPage('league')"><span class="nav-ico">🏆</span>Liga</button>
     </div>
 
+    <!-- 1. ASOSIY SAHIFA -->
     <div id="page-home" class="page active">
-        <div class="promo-banner">
+        <div class="promo-banner" onclick="goPage('food')">
             <span class="promo-tag">🎁 MAXSUS IMKONIYAT</span>
             <div class="promo-title">1-oy mutlaqo BEPUL foydalaning!</div>
             <div class="promo-desc" id="trial-text">Bepul sinov muddatingiz: 30 kun qoldi. Barcha AI va Liga imkoniyatlari ochiq!</div>
+            <button class="start-btn-inline">🚀 Ilovani boshlash (Ovqat va XP kiritish)</button>
         </div>
+
         <div class="card">
             <div class="card-header">
                 <div class="card-title">📋 Kunlik vazifalar (<span id="tasks-done-count">0</span>/5)</div>
                 <span style="font-size:11px; color:#fbbf24;" id="perfect-days-txt">Mukammal: 0 kun</span>
             </div>
-            <div class="task-row" id="t-breakfast"><div class="task-left"><span>🌅</span><div><div style="font-size:12px;font-weight:600;">Nonushta (rasm + me'yor)</div><div class="sub-text" id="lim-b">Chegara: 480 kkal</div></div></div><span class="task-badge" id="st-b">+10 XP</span></div>
-            <div class="task-row" id="t-lunch"><div class="task-left"><span>☀️</span><div><div style="font-size:12px;font-weight:600;">Tushlik / Obed (rasm + me'yor)</div><div class="sub-text" id="lim-l">Chegara: 640 kkal</div></div></div><span class="task-badge" id="st-l">+10 XP</span></div>
-            <div class="task-row" id="t-dinner"><div class="task-left"><span>🌙</span><div><div style="font-size:12px;font-weight:600;">Kechki ovqat (rasm + me'yor)</div><div class="sub-text" id="lim-d">Chegara: 480 kkal</div></div></div><span class="task-badge" id="st-d">+10 XP</span></div>
-            <div class="task-row" id="t-water"><div class="task-left"><span>💧</span><div><div style="font-size:12px;font-weight:600;">Suv nazorati (2 600 ml)</div><div class="sub-text"><span id="home-water">0</span> / 2600 ml ichildi</div></div></div><span class="task-badge" id="st-w">0 / 130 XP</span></div>
-            <div class="task-row" id="t-sport"><div class="task-left"><span>🏃‍♀️</span><div><div style="font-size:12px;font-weight:600;">Kunlik mashq vazifasi</div><div class="sub-text">Kamida 1 ta mashq bajarish</div></div></div><span class="task-badge" id="st-s">+20..40 XP</span></div>
-        </div>
-        <div class="card">
+            <div class="task-row" id="t-breakfast" onclick="goPage('food')"><div class="task-left"><span>🌅</span><div><div style="font-size:12px;font-weight:600;">Nonushta (rasm + me'yor)</div><div class="sub-text" id="lim-b">Chegara: 480 kkal</div></div></div><span class="task-badge" id="st-b">+10 XP</span></div>
+            <div class="task-row" id="t-lunch" onclick="goPage('food')"><div class="task-left"><span>☀️</span><div><div style="font-size:12px;font-weight:600;">Tushlik / Obed (rasm + me'yor)</div><div class="sub-text" id="lim-l">Chegara: 640 kkal</div></div></div><span class="task-badge" id="st-l">+10 XP</span></div>
+            <div class="task-row" id="t-dinner" onclick="goPage('food')"><div class="task-left"><span>🌙</span><div><div style="font-size:12px;font-weight:600;">Kechki ovqat (rasm + me'yor)</div><div class="sub-text" id="lim-d">Chegara: 480 kkal</div></div></div><span class="task-badge" id="st-d">+10 XP</span></div>
