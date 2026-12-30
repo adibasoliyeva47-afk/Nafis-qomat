@@ -100,3 +100,115 @@ input,select,textarea{width:100%;background:#0b1120;border:1px solid #334155;bor
 </div>
 <div id="food-res" class="card" style="display:none;border-color:#10b981"><b id="f-name" style="color:#34d399"></b> • <b id="f-xp" style="color:#fbbf24"></b><div id="f-cal" style="font-size:12px;margin:4px 0"></div><div id="f-tip" class="sub-text"></div></div>
 </div>
+<div id="page-body" class="page">
+<div class="card">
+<div class="card-title">🎯 Qomat va Maqsad</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:10px">
+<div style="background:#0b1120;padding:8px;border-radius:10px"><div class="sub-text">Boshlang‘ich</div><b id="w-start">80 kg</b></div>
+<div style="background:#0b1120;padding:8px;border-radius:10px"><div class="sub-text">Hozirgi</div><b id="w-curr" style="color:#34d399">80 kg</b></div>
+<div style="background:#0b1120;padding:8px;border-radius:10px"><div class="sub-text">Maqsad</div><b id="w-goal" style="color:#fbbf24">65 kg</b></div>
+</div>
+<div style="background:#0b1120;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
+<div style="font-weight:800;color:#34d399" id="level-name">7-daraja: 🌸 Go‘zal Muvozanat</div>
+<div class="sub-text">Yo‘qotilgan vazn: <b style="color:#fbbf24" id="w-lost">0 kg</b></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+<input type="number" id="in-start" step="0.1" placeholder="Boshlang'ich">
+<input type="number" id="in-curr" step="0.1" placeholder="Hozirgi">
+<input type="number" id="in-goal" step="0.1" placeholder="Maqsad">
+</div>
+<button class="btn-primary" onclick="updateWeight()">Vaznni yangilash</button>
+</div>
+<div class="card">
+<div class="card-title">🏅 Barcha Nishonlar (68 ta)</div>
+<div class="sub-text" style="color:#fbbf24;margin-top:8px">🔥 1. Kunlik seriya</div><div class="badges-grid" id="grid-streak"></div>
+<div class="sub-text" style="color:#fbbf24;margin-top:8px">✅ 2. Mukammal kunlar</div><div class="badges-grid" id="grid-perfect"></div>
+<div class="sub-text" style="color:#fbbf24;margin-top:8px">⚖️ 3. Yo‘qotilgan vazn</div><div class="badges-grid" id="grid-weight"></div>
+<div class="sub-text" style="color:#fbbf24;margin-top:8px">🏃‍♀️ 4. Mashq masofasi</div><div class="badges-grid" id="grid-sport"></div>
+</div>
+</div>
+
+<div id="page-league" class="page">
+<div class="card">
+<div class="card-title">🏆 Umumiy Musobaqa</div>
+<div class="tabs"><button class="tab-btn active" id="comp-xp-btn" onclick="switchComp('xp')">⚡ To‘plagan XP</button><button class="tab-btn" id="comp-kg-btn" onclick="switchComp('kg')">⚖️ Yo‘qotgan vazn</button></div>
+<div id="comp-list"></div>
+</div>
+<div class="card">
+<div class="card-title">🛡️ Ligalar</div>
+<div class="tabs"><button class="tab-btn active" id="lg-norm-btn" onclick="switchLeague('normal')">Oddiy Liga (XP)</button><button class="tab-btn" id="lg-super-btn" onclick="switchLeague('super')">👑 Super Liga (-kg)</button></div>
+<div id="league-list"></div>
+</div>
+</div>
+
+<script>
+const streakB=[{d:1,i:'🌱',n:'Start',x:20},{d:3,i:'🔥',n:'3 Kun',x:30},{d:7,i:'⚡',n:'7 Kun',x:50},{d:14,i:'🛡️',n:'14 Kun',x:100},{d:21,i:'🧬',n:'21 Kun',x:130},{d:30,i:'🌙',n:'1 Oy',x:150},{d:60,i:'🌟',n:'2 Oy',x:180},{d:100,i:'💯',n:'100 Kun',x:200},{d:200,i:'🦅',n:'200 Kun',x:250},{d:365,i:'🏆',n:'1 Yil',x:300},{d:700,i:'💎',n:'700 Kun',x:400},{d:1000,i:'👑',n:'1000 Kun',x:1500}];
+const perfB=[{d:7,i:'📋',n:'7 Kun',x:30},{d:14,i:'🎯',n:'14 Kun',x:50},{d:21,i:'🌿',n:'21 Kun',x:70},{d:30,i:'🏅',n:'1 Oy',x:100},{d:60,i:'💠',n:'2 Oy',x:120},{d:100,i:'🎖️',n:'100 Kun',x:150},{d:200,i:'🚀',n:'200 Kun',x:200},{d:365,i:'🌍',n:'1 Yil',x:250},{d:700,i:'🔮',n:'700 Kun',x:300},{d:1000,i:'🌌',n:'1000 Kun',x:350}];
+const weightB=[{k:1,i:'🪶',n:'-1 kg',x:20},{k:1.5,i:'🍃',n:'-1.5 kg',x:30},{k:2,i:'✨',n:'-2 kg',x:50},{k:3,i:'🌸',n:'-3 kg',x:70},{k:5,i:'🦋',n:'-5 kg',x:100},{k:7,i:'💫',n:'-7 kg',x:120},{k:10,i:'🔟',n:'-10 kg',x:130},{k:15,i:'🦢',n:'-15 kg',x:150},{k:20,i:'🌺',n:'-20 kg',x:180},{k:25,i:'🏅',n:'-25 kg',x:200},{k:30,i:'💎',n:'-30 kg',x:220},{k:35,i:'🌟',n:'-35 kg',x:250},{k:40,i:'🔥',n:'-40 kg',x:280},{k:45,i:'🏆',n:'-45 kg',x:300},{k:50,i:'👑',n:'-50 kg',x:400},{k:60,i:'🌌',n:'-60 kg',x:500}];
+const sportM=[{km:1,x:30},{km:3,x:50},{km:5,x:70},{km:10,x:100},{km:30,x:130},{km:50,x:150},{km:70,x:170},{km:100,x:200},{km:150,x:250},{km:300,x:300}];
+
+let st=JSON.parse(localStorage.getItem('nq_v5'))||{xp:20,streak:1,perf:0,start:Date.now(),cal:0,target:1600,p:0,f:0,c:0,w:0,t:{b:false,l:false,d:false,s:false},km:{walk:0,fast:0,run:0},wg:{s:80,c:80,g:65},cl:[]};
+let selEx='walk',cMode='xp',lMode='normal';
+
+function goPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+document.getElementById('page-'+id).classList.add('active');
+document.getElementById('nav-'+id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function getLvl(w){
+if(w>139.5)return"1-daraja: 🌱 Qat’iyatli Start";if(w>129)return"2-daraja: 🔥 Iroda Kuch";if(w>118.5)return"3-daraja: ⚡ Harakat Ustasi";if(w>108)return"4-daraja: 🌿 Barqaror Qadam";if(w>97.5)return"5-daraja: 💫 Yuzlik Chegarasi";if(w>87)return"6-daraja: 🍃 Yengil Qadam";if(w>76.5)return"7-daraja: 🌸 Go‘zal Muvozanat";if(w>66)return"8-daraja: ✨ Nozik Siluet";if(w>55.5)return"9-daraja: 🦢 Nafis Qomat";return"10-daraja: 👑 Mukammal Harmoniya";
+}
+
+function render(){
+const lost=Math.max(0,+(st.wg.s-st.wg.c).toFixed(1));
+streakB.forEach(b=>{if(st.streak>=b.d&&!st.cl.includes('s'+b.d)){st.cl.push('s'+b.d);st.xp+=b.x;}});
+perfB.forEach(b=>{if(st.perf>=b.d&&!st.cl.includes('p'+b.d)){st.cl.push('p'+b.d);st.xp+=b.x;}});
+weightB.forEach(b=>{if(lost>=b.k&&!st.cl.includes('w'+b.k)){st.cl.push('w'+b.k);st.xp+=b.x;}});
+['walk','fast','run'].forEach(t=>{sportM.forEach(m=>{if(st.km[t]>=m.km&&!st.cl.includes(t+m.km)){st.cl.push(t+m.km);st.xp+=m.x;}});});
+localStorage.setItem('nq_v5',JSON.stringify(st));
+
+document.getElementById('top-streak').innerText=st.streak+' kun';
+document.getElementById('top-xp').innerText=st.xp+' XP';
+const lvl=getLvl(st.wg.c);
+document.getElementById('top-rank').innerText=lvl.split(': ')[1]||'Boshlovchi';
+const left=Math.max(0,30-Math.floor((Date.now()-st.start)/86400000));
+document.getElementById('trial-text').innerText=`Bepul sinov muddatingiz: ${left} kun qoldi. Boshlash uchun ustiga bosing!`;
+
+let dc=0;
+if(st.t.b){document.getElementById('t-breakfast').classList.add('done');document.getElementById('st-b').innerText='✅ +10 XP';dc++;}
+if(st.t.l){document.getElementById('t-lunch').classList.add('done');document.getElementById('st-l').innerText='✅ +10 XP';dc++;}
+if(st.t.d){document.getElementById('t-dinner').classList.add('done');document.getElementById('st-d').innerText='✅ +10 XP';dc++;}
+if(st.t.s){document.getElementById('t-sport').classList.add('done');document.getElementById('st-s').innerText='✅ Bajarildi';dc++;}
+document.getElementById('home-water').innerText=st.w;
+document.getElementById('st-w').innerText=`${Math.floor(st.w/200)*10}/130 XP`;
+if(st.w>=2600){document.getElementById('t-water').classList.add('done');dc++;}
+document.getElementById('tasks-done-count').innerText=dc;
+document.getElementById('perfect-days-txt').innerText=st.perf;
+
+document.getElementById('cal-eaten').innerText=st.cal;document.getElementById('cal-target').innerText=st.target;
+document.getElementById('prot-val').innerText=st.p+'g';document.getElementById('fat-val').innerText=st.f+'g';document.getElementById('carb-val').innerText=st.c+'g';
+document.getElementById('water-val').innerText=st.w;
+document.getElementById('km-walk').innerText=st.km.walk;document.getElementById('km-fast').innerText=st.km.fast;document.getElementById('km-run').innerText=st.km.run;
+document.getElementById('w-start').innerText=st.wg.s+' kg';document.getElementById('w-curr').innerText=st.wg.c+' kg';document.getElementById('w-goal').innerText=st.wg.g+' kg';
+document.getElementById('w-lost').innerText=lost+' kg';document.getElementById('level-name').innerText=lvl;
+
+document.getElementById('grid-streak').innerHTML=streakB.map(b=>`<div class="badge-box ${st.streak>=b.d?'unlocked':''}"><div>${b.i}</div><b style="font-size:9px">${b.n}</b><div style="font-size:8px">+${b.x}</div></div>`).join('');
+document.getElementById('grid-perfect').innerHTML=perfB.map(b=>`<div class="badge-box ${st.perf>=b.d?'unlocked':''}"><div>${b.i}</div><b style="font-size:9px">${b.n}</b><div style="font-size:8px">+${b.x}</div></div>`).join('');
+document.getElementById('grid-weight').innerHTML=weightB.map(b=>`<div class="badge-box ${lost>=b.k?'unlocked':''}"><div>${b.i}</div><b style="font-size:9px">${b.n}</b><div style="font-size:8px">+${b.x}</div></div>`).join('');
+let sh='';[{t:'walk',i:'🚶‍♀️'},{t:'fast',i:'🏃‍♀️'},{t:'run',i:'🔥'}].forEach(s=>sportM.forEach(m=>sh+=`<div class="badge-box ${st.km[s.t]>=m.km?'unlocked':''}"><div>${s.i}</div><b style="font-size:9px">${m.km}km</b><div style="font-size:8px">+${m.x}</div></div>`));
+document.getElementById('grid-sport').innerHTML=sh;
+
+const u=[{n:"Siz (Mening natijam)",xp:st.xp,kg:lost,me:true},{n:"Madina K.",xp:840,kg:6.5},{n:"Dilnoza R.",xp:620,kg:4.8}];
+const cs=[...u].sort((a,b)=>cMode==='xp'?b.xp-a.xp:b.kg-a.kg);
+document.getElementById('comp-list').innerHTML=cs.map((x,i)=>`<div class="rank-row" style="${x.me?'border:1px solid #10b981':''}"><span>#${i+1} ${x.n}</span><b>${cMode==='xp'?x.xp+' XP':'-'+x.kg+' kg'}</b></div>`).join('');
+const ls=[...u].sort((a,b)=>lMode==='normal'?b.xp-a.xp:b.kg-a.kg);
+document.getElementById('league-list').innerHTML=ls.map((x,i)=>`<div class="rank-row" style="${x.me?'border:1px solid #10b981':''}"><span>#${i+1} ${x.n}</span><b>${lMode==='normal'?x.xp+' XP':'-'+x.kg+' kg'}</b></div>`).join('');
+}
+
+function addWater(){if(st.w<2600){st.w+=200;st.xp+=10;render();}}
+function selectEx(t){selEx=t;document.querySelectorAll('.ex-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('ex-'+t).classList.add('selected');document.getElementById('km-input-box').style.display=t==='extra'?'none':'block';document.getElementById('extra-input-box').style.display=t==='extra'?'block':'none';}
+function logExercise(){
+if(selEx==='extra'){st.xp+=15;st.t.s=true;alert("+15 XP qo'shildi!");}
