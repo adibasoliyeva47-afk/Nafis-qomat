@@ -474,7 +474,7 @@ let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem
 const txt = document.getElementById('free-ex').value.trim(); if (!txt) return alert("Mashqni yozing!");
 const btn = document.getElementById('fex-btn'); btn.innerText = "AI hisoblamoqda..."; btn.disabled = true;
 try {
-const u = const u = "https://generativelanguage." + "https://googleapis.com" + k;
+const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-2.5-flash:generateContent?key=", k].join("");
 const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Quyidagi jismoniy mashqda sarflangan kaloriyani hisobla: "${txt}".` }] }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { c: { type: "INTEGER" } }, required: ["c"] } } }) });
 const j = await r.json();
 const cand = j.candidates.shift();
@@ -495,7 +495,7 @@ const log = document.getElementById('chat-log');
 log.innerHTML += `<div style="margin-top:6px;text-align:right"><b>Siz:</b> ${q}</div>`;
 document.getElementById('chat-in').value = '';
 try {
-const u = const u = "https://generativelanguage." + "https://googleapis.com" + k;
+const u = ["https", "://generativelanguage.", "https://googleapis.com", "gemini-2.5-flash:generateContent?key=", k].join("");
 const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Sen o'zbek tilida gapiruvchi professional dietologsan. Qisqa va aniq javob ber: ${q}` }] }] }) });
 const j = await r.json();
 const ans = j.candidates.shift().content.parts.shift().text;
