@@ -1,310 +1,587 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nafis Qomat — Ro'yxatdan o'tish</title>
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #f3f7f5 0%, #e1ece7 100%);
-      color: #1f2937;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      line-height: 1.5;
-    }
-
-    .container {
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      padding: 32px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .header h1 {
-      font-size: 1.75rem;
-      color: #0f766e;
-      margin-bottom: 6px;
-      word-wrap: break-word;
-    }
-
-    .header p {
-      font-size: 0.95rem;
-      color: #6b7280;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #374151;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="password"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 1rem;
-      transition: border-color 0.2s;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: #0f766e;
-    }
-
-    .gender-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .gender-card {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.2s;
-      user-select: none;
-    }
-
-    .gender-card input {
-      accent-color: #0f766e;
-      width: 16px;
-      height: 16px;
-    }
-
-    .gender-card:has(input:checked) {
-      border-color: #0f766e;
-      background-color: #f0fdfa;
-      color: #0f766e;
-    }
-
-    .hint-text {
-      font-size: 0.8rem;
-      color: #0f766e;
-      min-height: 18px;
-    }
-
-    .error-text {
-      font-size: 0.85rem;
-      color: #dc2626;
-      min-height: 20px;
-      margin-bottom: 8px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 14px;
-      background-color: #0f766e;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .btn-submit:hover {
-      background-color: #115e59;
-    }
-
-    .success-banner {
-      display: none;
-      margin-top: 16px;
-      padding: 12px;
-      background-color: #ecfdf5;
-      border: 1px solid #10b981;
-      color: #065f46;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      text-align: center;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nafis Qomat</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:linear-gradient(160deg,#fdfbfb 0%,#f0fdf4 50%,#fff1f2 100%);color:#1e293b;min-height:100vh}
+.center-wrap{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
+.card-w{width:100%;max-width:460px;background:#fff;border:1px solid #e2e8f0;border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 20px 45px rgba(16,185,129,0.12)}
+.logo-ring{width:120px;height:120px;margin:0 auto 16px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#10b981,#f43f5e);display:flex;align-items:center;justify-content:center}
+.logo-in{width:100%;height:100%;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:50px}
+.logo-in img{width:100%;height:100%;object-fit:cover}
+.btn{width:100%;padding:12px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 6px 18px rgba(16,185,129,0.22)}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 18px rgba(245,158,11,0.22)}
+.btn-blue{background:linear-gradient(135deg,#0284c7,#0369a1);box-shadow:0 6px 18px rgba(2,132,199,0.22)}
+.btn-soft{background:#f1f5f9;color:#0f172a;box-shadow:none}
+.plan{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin-top:12px;text-align:left}
+.plan.vip{border:2px solid #f59e0b;background:#fffbeb}
+.plan ul{font-size:12px;color:#475569;padding-left:18px;margin:8px 0;line-height:1.5}
+.app{display:none;min-height:100vh;max-width:1120px;margin:0 auto}
+.topbar{background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:#f1f5f9;padding:5px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.layout{display:flex;min-height:calc(100vh - 54px)}
+.sidebar{width:240px;background:#fff;border-right:1px solid #e2e8f0;padding:10px;flex-shrink:0;overflow-y:auto}
+.sidebar button{width:100%;text-align:left;background:none;border:none;padding:9px 12px;border-radius:12px;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.sidebar button.on{background:#ecfdf5;color:#059669}
+.main{flex:1;padding:14px;overflow-y:auto}
+.sec{display:none}.sec.on{display:block}
+.box{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 15px rgba(15,23,42,0.03)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hbar{width:100%;height:24px;background:#ffe4e6;border-radius:12px;overflow:hidden;position:relative;border:1px solid #fecdd3}
+.hfill{height:100%;background:linear-gradient(90deg,#10b981,#059669);transition:0.35s}
+.htxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#0f172a}
+.jar{width:54px;height:82px;border:2.5px solid #38bdf8;border-radius:8px 8px 14px 14px;margin:6px auto;position:relative;overflow:hidden;background:#f0f9ff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#0284c7}
+.jar-fill{position:absolute;bottom:0;left:0;right:0;background:rgba(56,189,248,0.45);transition:0.3s;z-index:0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-top:8px;font-size:13px;gap:10px}
+.row.ok{background:#ecfdf5;border-color:#10b981}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:13px;margin-top:8px;outline:none;background:#f8fafc}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.bb{background:#f8fafc;border:1px solid #e2e8f0;padding:8px 4px;border-radius:12px;text-align:center;opacity:.45;font-size:10px;cursor:pointer}
+.bb.on{opacity:1;border-color:#f59e0b;background:#fffbeb}
+.mbtn{display:none;background:#ecfdf5;color:#059669;border:none;padding:6px 10px;border-radius:10px;font-weight:800;cursor:pointer}
+@media(max-width:720px){.sidebar{display:none;position:fixed;top:52px;left:0;bottom:0;z-index:50;box-shadow:10px 0 30px rgba(0,0,0,0.1)}.sidebar.open{display:block}.mbtn{display:inline-block}.g3{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="header">
-      <h1>Nafis Qomat</h1>
-      <p>Sog'lom hayot sari ilk qadam — ro'yxatdan o'ting</p>
+<!-- 1-EKRAN: LOGOTIP VA BOSHLASH -->
+<div id="scr1" class="center-wrap">
+  <div class="card-w">
+    <div class="logo-ring"><div class="logo-in"><img src="logo.png" alt="Nafis Qomat" onerror="this.style.display='none';this.parentElement.innerHTML='🦢'"></div></div>
+    <h1 style="font-size:26px;font-weight:800;color:#0f172a">Nafis Qomat</h1>
+    <p style="font-size:13px;color:#64748b;margin:8px 0 24px">Sog‘lom ozish, to‘g‘ri ovqatlanish va nafislik sari aqlli hamrohingiz</p>
+    <button type="button" class="btn" onclick="toScr2()">✨ Boshlash</button>
+  </div>
+</div>
+
+<!-- 2-EKRAN: 3 TA TARIF -->
+<div id="scr2" class="center-wrap" style="display:none">
+  <div class="card-w" style="max-width:500px;padding:24px 18px">
+    <h2 style="font-size:20px;font-weight:800;color:#0f172a">💎 O‘zingizga mos tarifni tanlang</h2>
+    <div class="plan" style="border:2px solid #10b981;background:#ecfdf5">
+      <div style="display:flex;justify-content:space-between"><b style="color:#059669">Nafis qomat standart</b><b style="color:#059669">Bepul (1-oy)</b></div>
+      <ul><li>Muntazam nazorat va AI ovqat tahlilchisi</li><li>Suv taqsimoti, Mashqlar, O'zaro raqobat, Yuqori natija</li></ul>
+      <button type="button" class="btn" onclick="toScr3('Standart (Bepul)')">🚀 Boshlash</button>
+    </div>
+    <div class="plan">
+      <div style="display:flex;justify-content:space-between"><b>Nafis Qomat doimiy</b><b>39 000 / 99 000 so‘m</b></div>
+      <ul><li>Muntazam nazorat va AI ovqat tahlilchisi</li><li>Suv taqsimoti, Mashqlar, O'zaro raqobat, Yuqori natija</li></ul>
+      <button type="button" class="btn btn-soft" onclick="toScr3('Doimiy (39 000 so‘m)')">Tarifni tanlash</button>
+    </div>
+    <div class="plan vip">
+      <div style="display:flex;justify-content:space-between"><b style="color:#b45309">👑 Nafis qomat premium</b><b style="color:#b45309">59 000 / 149 000 so‘m</b></div>
+      <ul><li><b>AI dietolog (yozma va ovozli chat)</b></li><li>Muntazam nazorat, AI ovqat tahlilchisi, Suv taqsimoti, Mashqlar, O'zaro raqobat, Yuqori natija</li></ul>
+      <button type="button" class="btn btn-gold" onclick="toScr3('Premium (59 000 so‘m)')">Tarifni tanlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-EKRAN: RO'YXATDAN O'TISH OYNASI -->
+<div id="scr3" class="center-wrap" style="display:none">
+  <div class="card-w" style="max-width:500px;text-align:left;padding:24px 18px">
+    <h2 style="font-size:19px;font-weight:800;color:#0f172a;text-align:center">📝 Ro‘yxatdan o‘tish</h2>
+    <p style="font-size:12px;color:#059669;font-weight:700;margin-top:12px">1. 📏 Ko‘rsatkichlar</p>
+    <select id="reg-gen">
+      <option value="female">👩 Ayol (Ayollar guruhi)</option>
+      <option value="male">👨 Erkak (Erkaklar guruhi)</option>
+    </select>
+    <div class="g2">
+      <input type="number" id="reg-age" placeholder="Yoshingiz (masalan: 28)">
+      <input type="number" id="reg-h" placeholder="Bo‘yingiz (sm: 165)">
+    </div>
+    <div class="g2">
+      <input type="number" id="reg-w" step="0.1" placeholder="Hozirgi vazn (kg: 80)">
+      <input type="number" id="reg-g" step="0.1" placeholder="Maqsad vazn (kg: 65)">
+    </div>
+    <input type="text" id="reg-dur" placeholder="Qancha muddatda erishmoqchisiz? (masalan: 3 oyda)">
+
+    <p style="font-size:12px;color:#059669;font-weight:700;margin-top:14px">2. 👤 Shaxsiy ma'lumotlar va Tasdiqlash</p>
+    <div class="g2">
+      <input type="text" id="reg-fn" placeholder="Ismingiz">
+      <input type="text" id="reg-ln" placeholder="Familiyangiz">
+    </div>
+    <div class="g2">
+      <input type="text" id="reg-un" placeholder="Username (@malika)">
+      <input type="date" id="reg-bd" title="Tug'ilgan sana">
+    </div>
+    <select id="reg-ch">
+      <option value="Telegram">📱 Telegram orqali tasdiqlash</option>
+      <option value="Email">📧 Email manzil orqali tasdiqlash</option>
+      <option value="WhatsApp">💬 WhatsApp orqali tasdiqlash</option>
+      <option value="Instagram">📸 Instagram orqali tasdiqlash</option>
+    </select>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="reg-contact" placeholder="Telefon raqam yoki Email...">
+      <button type="button" class="btn btn-blue" style="width:auto;padding:0 14px" onclick="sendRegCode()">Kod yuborish</button>
+    </div>
+    <input type="text" id="reg-code" placeholder="Kelgan 4 xonali tasdiqlash kodini kiriting">
+    <button type="button" class="btn" onclick="finishReg()">✅ Tasdiqlash va Ilovaga kirish</button>
+  </div>
+</div>
+<!-- 4-EKRAN: ASOSIY DASTUR (16 TA BO'LIM) -->
+<div id="app" class="app">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button type="button" class="mbtn" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+      <b style="color:#059669;font-size:15px">🦢 Nafis Qomat</b>
+    </div>
+    <div class="pills">
+      <div class="pill" style="color:#ea580c">🔥 <span id="top-st">1</span>k</div>
+      <div class="pill" style="color:#d97706">⚡ <span id="top-hp">20</span> HP</div>
+      <div class="pill" style="color:#059669" id="top-rk">7-daraja</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar" id="sb">
+      <button type="button" class="on" id="m-home" onclick="goSec('home')">🏠 BOSH MENYU</button>
+      <button type="button" id="m-diet" onclick="goSec('diet')">🩺 AI DIETOLOG</button>
+      <button type="button" id="m-sport" onclick="goSec('sport')">🏃‍♀️ MASHQ</button>
+      <button type="button" id="m-start" onclick="goSec('start')">🚩 START</button>
+      <button type="button" id="m-finish" onclick="goSec('finish')">🏁 FINISH</button>
+      <button type="button" id="m-scale" onclick="goSec('scale')">⚖️ AQLLI TAROZI</button>
+      <button type="button" id="m-comp" onclick="goSec('comp')">🏆 RAQOBAT</button>
+      <button type="button" id="m-res" onclick="goSec('res')">📉 NATIJA</button>
+      <button type="button" id="m-xp" onclick="goSec('xp')">⚡ XP +</button>
+      <button type="button" id="m-badge" onclick="goSec('badge')">🏅 YORLIQLAR</button>
+      <button type="button" id="m-friends" onclick="goSec('friends')">👥 DO‘STLAR VA TAKLIF</button>
+      <button type="button" id="m-succ" onclick="goSec('succ')">🌟 MUVAFFAQIYAT</button>
+      <button type="button" id="m-stat" onclick="goSec('stat')">📊 STATISTIKA</button>
+      <button type="button" id="m-rem" onclick="goSec('rem')">🔔 ESLATMALAR</button>
+      <button type="button" id="m-plan" onclick="goSec('plan')">💎 TARIFLAR</button>
+      <button type="button" id="m-rate" onclick="goSec('rate')">⭐ BAHOLASH VA FIKR</button>
     </div>
 
-    <form id="registerForm" novalidate>
-      <div class="form-group">
-        <label for="fullName">Ism va familiya</label>
-        <input type="text" id="fullName" placeholder="Masalan: Malika Karimova" required>
-        <span class="hint-text" id="genderHint"></span>
-      </div>
+    <div class="main">
+      <!-- 1. BOSH MENYU -->
+      <div id="s-home" class="sec on">
+        <div class="box">
+          <b style="color:#0f172a">📋 Kunlik vazifalar (Chapda ro‘yxat • O‘ngda foizli diagramma)</b>
+          <div class="row" id="r-food" onclick="goSec('diet')" style="cursor:pointer">
+            <div style="flex:1"><b>🥗 Ovqat tahlili</b><br><small style="color:#64748b">Nonushta • Tushlik • Kechki ovqat</small></div>
+            <div style="width:145px;display:flex;align-items:center;gap:6px">
+              <div class="hbar"><div class="hfill" id="hb-food" style="width:0%"></div><div class="htxt" id="ht-food">0%</div></div>
+              <span id="ck-food"></span>
+            </div>
+          </div>
+          <div class="row" id="r-wat">
+            <div style="flex:1"><b>💧 Suv tahlili</b><br><small style="color:#64748b"><span id="hm-wat">0</span> / 3 600 ml (3×1200 ml)</small></div>
+            <div style="width:145px;display:flex;align-items:center;gap:6px">
+              <div class="hbar"><div class="hfill" id="hb-wat" style="width:0%"></div><div class="htxt" id="ht-wat">0%</div></div>
+              <span id="ck-wat"></span>
+            </div>
+          </div>
+          <div class="row" id="r-ex" onclick="goSec('sport')" style="cursor:pointer">
+            <div style="flex:1"><b>🏃‍♀️ Mashqlar</b><br><small style="color:#64748b">Yurish • Tez yurish • Yugurish</small></div>
+            <div style="width:145px;display:flex;align-items:center;gap:6px">
+              <div class="hbar"><div class="hfill" id="hb-ex" style="width:0%"></div><div class="htxt" id="ht-ex">0%</div></div>
+              <span id="ck-ex"></span>
+            </div>
+          </div>
+        </div>
 
-      <div class="form-group">
-        <label>Jinsingiz</label>
-        <div class="gender-options">
-          <label class="gender-card">
-            <input type="radio" name="gender" value="female" id="genderFemale">
-            Ayol
-          </label>
-          <label class="gender-card">
-            <input type="radio" name="gender" value="male" id="genderMale">
-            Erkak
-          </label>
+        <div class="box">
+          <b style="color:#059669">🥗 Ovqat tahlili (Yonboshlama 3 bo‘lakli shkala)</b>
+          <div class="hbar" style="margin-top:8px;height:26px">
+            <div class="hfill" id="meal-bar" style="width:0%"></div>
+            <div class="htxt" id="meal-btxt">0 / 3 mahal (0 / 30 HP)</div>
+          </div>
+          <p style="font-size:11px;color:#e11d48;margin-top:6px;font-weight:600">⚠️ Eslatma: Nonushta, tushlik yoki kechki taom belgilangan kaloriya miqdoridan oshib ketsa, XP (HP) berilmaydi!</p>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b style="color:#0284c7">💧 Suv nazorati (3 ta 1 200 ml banka)</b>
+            <button type="button" class="btn btn-blue" style="width:auto;margin:0;padding:6px 12px" onclick="addWater()">+200 ml (+2 HP)</button>
+          </div>
+          <div class="g3" style="margin-top:8px;text-align:center">
+            <div><div class="jar"><div class="jar-fill" id="jf1" style="height:0%"></div><span style="position:relative;z-index:1" id="jt1">0/1200</span></div><small>1-banka</small></div>
+            <div><div class="jar"><div class="jar-fill" id="jf2" style="height:0%"></div><span style="position:relative;z-index:1" id="jt2">0/1200</span></div><small>2-banka</small></div>
+            <div><div class="jar"><div class="jar-fill" id="jf3" style="height:0%"></div><span style="position:relative;z-index:1" id="jt3">0/1200</span></div><small>3-banka</small></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <b style="color:#e11d48">🏃‍♀️ Kunlik mashqlar (Yonboshlama shkalalar)</b>
+          <div style="margin-top:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span>🚶‍♀️ Yurish (5 km gacha • 2 HP/km)</span><b id="wk-txt">0 / 5 km</b></div>
+            <div class="hbar" style="margin-top:4px"><div class="hfill" id="wk-bar" style="width:0%"></div></div>
+          </div>
+          <div style="margin-top:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span>🏃‍♀️ Tez yurish (3 km gacha • 3 HP/km)</span><b id="fs-txt">0 / 3 km</b></div>
+            <div class="hbar" style="margin-top:4px"><div class="hfill" id="fs-bar" style="width:0%"></div></div>
+          </div>
+          <div style="margin-top:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span>🔥 Yugurish (2 km gacha • 5 HP/km)</span><b id="rn-txt">0 / 2 km</b></div>
+            <div class="hbar" style="margin-top:4px"><div class="hfill" id="rn-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="box" style="margin:0;cursor:pointer" onclick="goSec('comp')"><small style="color:#64748b">🏆 RAQOBAT (<span id="hm-gen1">Ayollar</span>)</small><h3 style="color:#d97706">#<span id="hm-rhp">4</span> o‘rin (<span id="hm-hp">20</span> HP)</h3></div>
+          <div class="box" style="margin:0;cursor:pointer" onclick="goSec('res')"><small style="color:#64748b">📉 NATIJA (-kg)</small><h3 style="color:#059669">#<span id="hm-rkg">3</span> o‘rin (-<span id="hm-kg">0</span> kg)</h3></div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="phone">Telefon raqam</label>
-        <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+      <!-- 2. AI DIETOLOG -->
+      <div id="s-diet" class="sec">
+        <div class="box">
+          <div style="display:flex;justify-content:space-between"><b>🥗 Ovqat Tahlili (Rasm / Matn)</b><u style="cursor:pointer;font-size:12px;color:#64748b" onclick="setKey()">API Kalit</u></div>
+          <p style="font-size:12px;color:#64748b;margin-top:4px">Bugun: <b id="cal-cur">0</b> / <b id="cal-max">1800</b> kkal</p>
+          <select id="meal-t">
+            <option value="b">🌅 Nonushta (chegara: 30% • +10 HP)</option>
+            <option value="l">☀️ Tushlik (chegara: 40% • +10 HP)</option>
+            <option value="d">🌙 Kechki ovqat (chegara: 30% • +10 HP)</option>
+          </select>
+          <input type="file" id="meal-img" accept="image/*">
+          <textarea id="meal-txt" rows="2" placeholder="Taom nomini yozing yoki rasm yuklang..."></textarea>
+          <button type="button" class="btn" id="meal-btn" onclick="calcMeal()">Kaloriya hisoblash</button>
+          <div id="meal-out" style="display:none;margin-top:10px;padding:12px;border-radius:14px"></div>
+        </div>
+        <div class="box" style="border:2px solid #f59e0b;background:#fffbeb">
+          <b style="color:#b45309">🩺 Shaxsiy AI Dietolog (Yozma va Ovozli Chat — Premium)</b>
+          <div id="chat-log" style="background:#fff;border:1px solid #fde68a;border-radius:12px;padding:10px;min-height:80px;max-height:180px;overflow-y:auto;margin-top:8px;font-size:12px">Assalomu alaykum! Savolingizni yozing yoki mikrofonni bosib gapiring.</div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <input type="text" id="chat-in" style="margin:0" placeholder="Savol yozing...">
+            <button type="button" class="btn btn-gold" style="width:auto;margin:0;padding:0 12px" onclick="voiceChat()">🎙️</button>
+            <button type="button" class="btn" style="width:auto;margin:0;padding:0 12px" onclick="askDiet()">➤</button>
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="password">Parol</label>
-        <input type="password" id="password" placeholder="Kamida 6 ta belgi" required>
+      <!-- 3. MASHQ -->
+      <div id="s-sport" class="sec">
+        <div class="box">
+          <b>📡 Telefon GPS Tahlilchisi (Avtomatik masofa o‘lchash)</b>
+          <p style="font-size:12px;color:#64748b;margin-top:4px" id="gps-stat">Holat: Tayyor (0.00 km)</p>
+          <select id="gps-type">
+            <option value="walk">🚶‍♀️ Yurish (2 HP/km)</option>
+            <option value="fast">🏃‍♀️ Tez yurish (3 HP/km)</option>
+            <option value="run">🔥 Yugurish (5 HP/km)</option>
+          </select>
+          <div class="g2">
+            <button type="button" class="btn" id="gps-btn" onclick="toggleGPS()">▶️ GPS Boshlash</button>
+            <button type="button" class="btn btn-soft" onclick="addExtraKm()">➕ Normadan ortiqcha (+km)</button>
+          </div>
+        </div>
+        <div class="box">
+          <b>📸 Begovoy Dorojka ekranini AI orqali tasdiqlash</b>
+      <!-- 7. RAQOBAT (AYOLLAR / ERKAKLAR ALOHIDA) -->
+      <div id="s-comp" class="sec">
+        <div class="box">
+          <b>🏆 RAQOBAT — <span id="comp-gen">Ayollar guruhi</span> (HP bo‘yicha)</b>
+          <div class="g3" style="margin-top:8px">
+            <button type="button" class="btn" onclick="renderComp('week')">Haftalik</button>
+            <button type="button" class="btn btn-soft" onclick="renderComp('month')">Oylik</button>
+            <button type="button" class="btn btn-soft" onclick="renderComp('all')">Umumiy</button>
+          </div>
+          <div id="comp-list"></div>
+        </div>
       </div>
 
-      <div class="error-text" id="errorMessage"></div>
+      <!-- 8. NATIJA (-KG BO'YICHA) -->
+      <div id="s-res" class="sec">
+        <div class="box">
+          <b>📉 NATIJA — <span id="res-gen">Ayollar guruhi</span> (-kg bo‘yicha)</b>
+          <div class="g3" style="margin-top:8px">
+            <button type="button" class="btn" onclick="renderRes('week')">Haftalik</button>
+            <button type="button" class="btn btn-soft" onclick="renderRes('month')">Oylik</button>
+            <button type="button" class="btn btn-soft" onclick="renderRes('all')">Umumiy</button>
+          </div>
+          <div id="res-list"></div>
+        </div>
+      </div>
 
-      <button type="submit" class="btn-submit">Ro'yxatdan o'tish</button>
+      <!-- 9. XP + -->
+      <div id="s-xp" class="sec">
+        <div class="box">
+          <b>⚡ XP + — Jami to‘plagan HP: <span style="color:#d97706" id="xp-tot">20</span> HP</b>
+          <div id="xp-log" style="margin-top:8px"></div>
+        </div>
+      </div>
 
-      <div class="success-banner" id="successBanner"></div>
-    </form>
-  </main>
+      <!-- 10. YORLIQLAR (BOSILADIGAN NISHONLAR) -->
+      <div id="s-badge" class="sec">
+        <div class="box">
+          <b>🏅 YORLIQLAR (Ustiga bossangiz sharti va mukofoti chiqadi)</b>
+          <div id="badge-detail" style="display:none;margin-top:10px;background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:14px;font-size:12px"></div>
+          <p style="font-size:12px;color:#d97706;margin-top:10px;font-weight:700">🔥 1. Kunlik seriya (Streak)</p>
+          <div class="bgrid" id="bg-st"></div>
+          <p style="font-size:12px;color:#d97706;margin-top:12px;font-weight:700">⚖️ 2. Yo‘qotilgan vazn (-kg)</p>
+          <div class="bgrid" id="bg-wg"></div>
+          <p style="font-size:12px;color:#d97706;margin-top:12px;font-weight:700">⏱️ 3. Ilovadan foydalanish soati</p>
+          <div class="bgrid" id="bg-tm"></div>
+          <p style="font-size:12px;color:#d97706;margin-top:12px;font-weight:700">👥 4. Do‘stlar, Baholash va Fikr</p>
+          <div class="bgrid" id="bg-soc"></div>
+        </div>
+      </div>
 
-  <script>
-    const fullNameInput = document.getElementById('fullName');
-    const genderFemale = document.getElementById('genderFemale');
-    const genderMale = document.getElementById('genderMale');
-    const genderHint = document.getElementById('genderHint');
-    const registerForm = document.getElementById('registerForm');
-    const errorMessage = document.getElementById('errorMessage');
-    const successBanner = document.getElementById('successBanner');
+      <!-- 11. DO'STLAR VA TAKLIF QILISH -->
+      <div id="s-friends" class="sec">
+        <div class="box">
+          <b>👥 DO‘STLAR VA ULARNI TAKLIF QILISH</b>
+          <input type="text" id="ref-link" readonly value="https://t.me">
+          <div class="g3" style="margin-top:8px">
+            <button type="button" class="btn btn-blue" onclick="inviteNet('Telegram')">📱 Telegram</button>
+            <button type="button" class="btn" onclick="inviteNet('WhatsApp')">🟢 WhatsApp</button>
+            <button type="button" class="btn btn-gold" onclick="inviteNet('Instagram')">📸 Instagram</button>
+          </div>
+          <div class="g2">
+            <button type="button" class="btn btn-soft" onclick="inviteNet('SMS')">💬 SMS orqali</button>
+            <button type="button" class="btn btn-soft" onclick="inviteNet('Email')">📧 Email orqali</button>
+          </div>
+          <b style="display:block;margin-top:12px;font-size:13px">Taklif qilingan do‘stlar ro‘yxati:</b>
+          <div id="fr-list" style="margin-top:6px"></div>
+        </div>
+      </div>
 
-    let manualGenderOverride = false;
+      <!-- 12. MUVAFFAQIYAT (HAR 7 KUNDA VAZN KIRITISH + 3 KG UCHUN +7 KUN PREMIUM) -->
+      <div id="s-succ" class="sec">
+        <div class="box">
+          <b>🌟 MUVAFFAQIYAT — Har 7 kunlik tarozi tahlili</b>
+          <p style="font-size:12px;color:#64748b;margin-top:4px">Har 7-kuni yangi vazningizni kiriting. 1 haftada <b>3+ kg</b> ozsangiz, keyingi oyga <b>+7 kun BEPUL Premium</b> beriladi!</p>
+          <input type="number" id="wk-weight" step="0.1" placeholder="Haftalik nazorat vazningiz (kg): masalan 76.8">
+          <button type="button" class="btn" onclick="submitWeeklyWeight()">📊 Haftalik natijani tahlil qilish</button>
+          <div id="wk-report" style="display:none;margin-top:10px;background:#ecfdf5;border:1px solid #10b981;padding:12px;border-radius:14px;font-size:13px"></div>
+          <div id="succ-list" style="margin-top:10px"></div>
+        </div>
+      </div>
 
-    [genderFemale, genderMale].forEach(radio => {
-      radio.addEventListener('change', () => {
-        manualGenderOverride = true;
-        genderHint.textContent = '';
-      });
-    });
+      <!-- 13. STATISTIKA (10 KG LIK 11 TA GURUH + TOP-3 VA KEYINGI GURUH) -->
+      <div id="s-stat" class="sec">
+        <div class="box" style="background:#f0fdf4;border:1px solid #bbf7d0">
+          <b style="color:#059669">🏷️ Sizning vazn guruhingiz va o‘rningiz</b>
+          <div id="grp-board" style="margin-top:8px;font-size:13px"></div>
+        </div>
+        <div class="box">
+          <b>📊 STATISTIKA — Umumiy ko‘rsatkichlar</b>
+          <div id="stat-box" style="margin-top:8px"></div>
+        </div>
+      </div>
 
-    function detectGender(nameStr) {
-      const cleaned = nameStr.trim().toLowerCase();
-      if (!cleaned) return null;
+      <!-- 14. ESLATMALAR (HAR 7 KUNDA 06:00 - 08:00 TAROZI ESLATMASI) -->
+      <div id="s-rem" class="sec">
+        <div class="box">
+          <b>🔔 ESLATMALAR VA 7 KUNLIK TAROZI SOZLAMASI</b>
+          <div class="row ok">
+            <div><b>⚖️ Har 7 kunda ertalabki tarozi eslatmasi</b><br><small>06:00 – 08:00 oralig‘ida</small></div>
+            <input type="time" id="scale-time" value="07:00" min="06:00" max="08:00" style="width:auto;margin:0" onchange="saveScaleTime()">
+          </div>
+          <div class="row"><span>🌅 08:00 — Nonushta va 1-stakan suv</span><b>Yoqilgan ✅</b></div>
+          <div class="row"><span>💧 Har 1.5 soatda — Suv bankasi (+200 ml)</span><b>Yoqilgan ✅</b></div>
+          <div class="row"><span>🏃‍♀️ 18:00 — Yurish, Tez yurish va Yugurish</span><b>Yoqilgan ✅</b></div>
+        </div>
+      </div>
 
-      const parts = cleaned.split(/\s+/);
-      const firstName = parts[0];
-      const lastName = parts.length > 1 ? parts[parts.length - 1] : '';
+      <!-- 15. TARIFLAR -->
+      <div id="s-plan" class="sec">
+        <div class="box">
+          <b>💎 OBUNA VA TARIFLAR (Joriy: <span style="color:#059669" id="cur-pl">Standart</span> • Bonus Premium: <span id="prem-days">0</span> kun)</b>
+          <div class="row"><div><b>🌱 Nafis qomat standart</b><br><small>1-oy Bepul</small></div><b style="color:#059669">Faol</b></div>
+          <div class="row"><div><b>🌿 Doimiy (1 oylik / 3 oylik)</b><br><small>39 000 so‘m / 99 000 so‘m</small></div><button type="button" class="btn" style="width:auto;margin:0;padding:6px 12px" onclick="buyPl('Doimiy')">Tanlash</button></div>
+          <div class="row" style="border-color:#f59e0b;background:#fffbeb"><div><b style="color:#b45309">👑 Premium (1 oylik / 3 oylik)</b><br><small>59 000 so‘m / 149 000 so‘m</small></div><button type="button" class="btn btn-gold" style="width:auto;margin:0;padding:6px 12px" onclick="buyPl('Premium')">Tanlash</button></div>
+        </div>
+      </div>
 
-      if (lastName.endsWith('ova') || lastName.endsWith('eva') || lastName.endsWith('qizi')) {
-        return 'female';
-      }
-      if (lastName.endsWith('ov') || lastName.endsWith('ev') || lastName.endsWith("o'g'li") || lastName.endsWith('ogli')) {
-        return 'male';
-      }
+      <!-- 16. BAHOLASH VA FIKR BILDIRISH (10 + 10 HP + IJTIMOIY TARMOQLAR +7 KUN PREMIUM) -->
+      <div id="s-rate" class="sec">
+        <div class="box">
+          <b>⭐ 1. Ilovani baholash (+10 HP + Nishon)</b>
+          <div style="font-size:26px;margin:10px 0;text-align:center;cursor:pointer" onclick="rateApp()">⭐⭐⭐⭐⭐</div>
+          <button type="button" class="btn" onclick="rateApp()">Baholash (+10 HP)</button>
+        </div>
+        <div class="box">
+          <b>💬 2. Fikr va taklif bildirish (+10 HP + Nishon)</b>
+          <textarea id="fb-txt" rows="2" placeholder="Taklif yoki fikringizni yozing..."></textarea>
+          <button type="button" class="btn" onclick="sendFeed()">Fikr yuborish (+10 HP)</button>
+        </div>
+        <div class="box" style="border:2px solid #f59e0b;background:#fffbeb">
+          <b style="color:#b45309">🎁 3. Obuna bo‘ling, layk bosing va 7 kunlik BEPUL Premium yuting!</b>
+          <p style="font-size:12px;color:#475569;margin-top:4px">Instagram, Telegram va YouTube sahifalarimizga obuna bo‘lib, videolarga layk bosing va do‘stingizga yuboring:</p>
+          <div class="g3" style="margin-top:8px">
+            <button type="button" class="btn btn-gold" onclick="socTask('ig')">📸 Instagram</button>
+            <button type="button" class="btn btn-blue" onclick="socTask('tg')">📱 Telegram</button>
+            <button type="button" class="btn" style="background:#e11d48" onclick="socTask('yt')">🎬 YouTube</button>
+          </div>
+          <button type="button" class="btn btn-gold" onclick="claimSocPremium()">👑 Bajarildi — 7 kunlik Premiumni olish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+let st = JSON.parse(localStorage.getItem('nq_v10')) || {
+  hp: 20, streak: 1, plan: 'Standart (Bepul)', premDays: 0,
+  gender: 'female', age: 28, height: 165, wStart: 80, wCurr: 80, wGoal: 65, dur: '3 oyda',
+  fn: 'Foydalanuvchi', ln: '', un: '@nafis', bd: '', ch: 'Telegram', contact: '',
+  cal: 0, tCal: 1800, water: 0,
+  meals: { b: false, l: false, d: false },
+  km: { walk: 0, fast: 0, run: 0 },
+  minsToday: 0, minsWeek: 0, daysActive: 1, dietCount: 0,
+  friends: [], rated: false, fed: false, soc: { ig: false, tg: false, yt: false }, socClaimed: false,
+  scaleTime: '07:00', scaleData: { w: 80, fat: 28.5, wat: 51.2, mus: 42.0 },
+  logs: [{ t: "Ro'yxatdan o'tish bonusi", x: "+20 HP", d: new Date().toLocaleDateString() }],
+  succ: ["Sog'lom hayot sari ilk qadam tashlandi!"]
+};
 
-      const maleExceptions = ['mustafo', 'murtazo', 'muso', 'iso', 'yahyo', 'zakariyo', 'abdu', 'ulugbek', 'otabek', 'jasur', 'sardor'];
-      if (maleExceptions.includes(firstName) || firstName.endsWith('bek') || firstName.endsWith('jon') || firstName.endsWith('ullo') || firstName.endsWith('din')) {
-        return 'male';
-      }
+let sentCode = "2026", gpsWatch = null, gpsStart = null, gpsDist = 0;
+setInterval(() => { st.minsToday += 1; st.minsWeek += 1; save(); }, 60000);
 
-      if (firstName.endsWith('a') || firstName.endsWith('oy') || firstName.endsWith('xon') || firstName.endsWith('bonu') || firstName.endsWith('gul')) {
-        return 'female';
-      }
+function save() { localStorage.setItem('nq_v10', JSON.stringify(st)); render(); }
+function toScr2() { document.getElementById('scr1').style.display = 'none'; document.getElementById('scr2').style.display = 'flex'; }
+function toScr3(pl) { st.plan = pl; document.getElementById('scr2').style.display = 'none'; document.getElementById('scr3').style.display = 'flex'; }
 
-      return null;
-    }
+function sendRegCode() {
+  const c = document.getElementById('reg-contact').value.trim();
+  const ch = document.getElementById('reg-ch').value;
+  if (!c) return alert("Telefon raqam yoki Email kiriting!");
+  sentCode = String(Math.floor(1000 + Math.random() * 9000));
+  alert(`${ch} (${c}) manziliga tasdiqlash kodi yuborildi!\nSinov kodi: ${sentCode}`);
+}
 
-    fullNameInput.addEventListener('input', (e) => {
-      if (manualGenderOverride) return;
+function finishReg() {
+  const code = document.getElementById('reg-code').value.trim();
+  if (code && code !== sentCode) return alert("Tasdiqlash kodi noto‘g‘ri! Kod: " + sentCode);
+  st.gender = document.getElementById('reg-gen').value;
+  st.age = parseInt(document.getElementById('reg-age').value) || 28;
+  st.height = parseInt(document.getElementById('reg-h').value) || 165;
+  const w = parseFloat(document.getElementById('reg-w').value) || 80;
+  const g = parseFloat(document.getElementById('reg-g').value) || 65;
+  st.wStart = w; st.wCurr = w; st.wGoal = g; st.scaleData.w = w;
+  st.dur = document.getElementById('reg-dur').value || '3 oyda';
+  st.fn = document.getElementById('reg-fn').value.trim() || 'Ishtirokchi';
+  st.ln = document.getElementById('reg-ln').value.trim();
+  st.un = document.getElementById('reg-un').value.trim() || '@nafis_user';
+  st.bd = document.getElementById('reg-bd').value;
+  st.ch = document.getElementById('reg-ch').value;
+  st.contact = document.getElementById('reg-contact').value.trim();
+  st.tCal = st.gender === 'male' ? Math.round(w * 24) : Math.round(w * 21);
+  document.getElementById('scr3').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  save();
+}
 
-      const detected = detectGender(e.target.value);
-      if (detected === 'female') {
-        genderFemale.checked = true;
-        genderHint.textContent = 'Jins avtomatik aniqlandi: Ayol';
-      } else if (detected === 'male') {
-        genderMale.checked = true;
-        genderHint.textContent = 'Jins avtomatik aniqlandi: Erkak';
-      } else {
-        genderHint.textContent = '';
-      }
-    });
+function goSec(id) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('on'));
+  document.getElementById('s-' + id).classList.add('on');
+  document.getElementById('m-' + id).classList.add('on');
+  document.getElementById('sb').classList.remove('open');
+}
 
-    registerForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      errorMessage.textContent = '';
-      successBanner.style.display = 'none';
+function getGroup(w) {
+  if (w >= 140) return { lvl: 1, name: "1-daraja: 🌱 Qat’iyatli Start (140–150 kg)", nextW: 139.9, nextName: "2-daraja (130–139 kg)" };
+  if (w >= 130) return { lvl: 2, name: "2-daraja: 🔥 Iroda Kuchi (130–139 kg)", nextW: 129.9, nextName: "3-daraja (120–129 kg)" };
+  if (w >= 120) return { lvl: 3, name: "3-daraja: ⚡ Harakat Ustasi (120–129 kg)", nextW: 119.9, nextName: "4-daraja (110–119 kg)" };
+  if (w >= 110) return { lvl: 4, name: "4-daraja: 🌿 Barqaror Qadam (110–119 kg)", nextW: 109.9, nextName: "5-daraja (100–109 kg)" };
+  if (w >= 100) return { lvl: 5, name: "5-daraja: 💫 Yuzlik Chegarasi (100–109 kg)", nextW: 99.9, nextName: "6-daraja (90–99 kg)" };
+  if (w >= 90) return { lvl: 6, name: "6-daraja: 🍃 Yengil Qadam (90–99 kg)", nextW: 89.9, nextName: "7-daraja (80–89 kg)" };
+  if (w >= 80) return { lvl: 7, name: "7-daraja: 🌸 Go‘zal Muvozanat (80–89 kg)", nextW: 79.9, nextName: "8-daraja (70–79 kg)" };
+  if (w >= 70) return { lvl: 8, name: "8-daraja: ✨ Nozik Siluet (70–79 kg)", nextW: 69.9, nextName: "9-daraja (60–69 kg)" };
+  if (w >= 60) return { lvl: 9, name: "9-daraja: 🦢 Nafis Qomat (60–69 kg)", nextW: 59.9, nextName: "10-daraja (50–59 kg)" };
+  if (w >= 50) return { lvl: 10, name: "10-daraja: 💎 Ideal Garmoniya (50–59 kg)", nextW: 49.9, nextName: "11-daraja (45–49 kg)" };
+  return { lvl: 11, name: "11-daraja: 👑 Mutlaq Nafosat (45–49 kg)", nextW: 45, nextName: "Eng yuqori cho‘qqi" };
+}
 
-      const name = fullNameInput.value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const password = document.getElementById('password').value;
-      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+function addLog(txt, hpAdd) {
+  st.hp += hpAdd;
+  st.logs.unshift({ t: txt, x: "+" + hpAdd + " HP", d: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) });
+  st.succ.unshift(new Date().toLocaleDateString() + ": " + txt + " (+" + hpAdd + " HP)");
+}
 
-      if (name.length < 3) {
-        errorMessage.textContent = "Iltimos, to'liq ismingizni kiriting.";
-        return;
-      }
+function render() {
+  const lost = Math.max(0, +(st.wStart - st.wCurr).toFixed(1));
+  const grp = getGroup(st.wCurr);
+  const gLabel = st.gender === 'male' ? "Erkaklar guruhi" : "Ayollar guruhi";
 
-      if (!gender) {
-        errorMessage.textContent = "Iltimos, jinsingizni tanlang.";
-        return;
-      }
+  document.getElementById('top-st').innerText = st.streak;
+  document.getElementById('top-hp').innerText = st.hp;
+  document.getElementById('top-rk').innerText = grp.lvl + "-daraja";
+  document.getElementById('hm-gen1').innerText = gLabel;
+  document.getElementById('hm-hp').innerText = st.hp;
+  document.getElementById('hm-kg').innerText = lost;
 
-      const digitsOnly = phone.replace(/\D/g, '');
-      if (digitsOnly.length < 9) {
-        errorMessage.textContent = "Telefon raqam noto'g'ri kiritildi.";
-        return;
-      }
+  // 1. Ovqat foizi va 3 bo'lakli shkala
+  let mCnt = (st.meals.b?1:0) + (st.meals.l?1:0) + (st.meals.d?1:0);
+  let mPct = Math.round((mCnt / 3) * 100);
+  document.getElementById('hb-food').style.width = mPct + "%";
+  document.getElementById('ht-food').innerText = mPct + "%";
+  document.getElementById('ck-food').innerText = mCnt === 3 ? "✅" : "";
+  if (mCnt === 3) document.getElementById('r-food').classList.add('ok');
+  document.getElementById('meal-bar').style.width = mPct + "%";
+  document.getElementById('meal-btxt').innerText = `${mCnt} / 3 mahal (${mCnt * 10} / 30 HP)`;
 
-      if (password.length < 6) {
-        errorMessage.textContent = "Parol kamida 6 ta belgidan iborat bo'lishi kerak.";
-        return;
-      }
+  // 2. Suv foizi va 3 ta 1200 ml banka
+  let wPct = Math.min(100, Math.round((st.water / 3600) * 100));
+  document.getElementById('hm-wat').innerText = st.water;
+  document.getElementById('hb-wat').style.width = wPct + "%";
+  document.getElementById('ht-wat').innerText = wPct + "%";
+  document.getElementById('ck-wat').innerText = st.water >= 3600 ? "✅" : "";
+  if (st.water >= 3600) document.getElementById('r-wat').classList.add('ok');
 
-      const userData = {
-        fullName: name,
-        gender: gender,
-        phone: phone,
-        registeredAt: new Date().toISOString()
-      };
-      localStorage.setItem('nafisQomatUser', JSON.stringify(userData));
+  [1, 2, 3].forEach(i => {
+    let val = Math.max(0, Math.min(1200, st.water - (i - 1) * 1200));
+    document.getElementById('jf' + i).style.height = Math.round((val / 1200) * 100) + "%";
+    document.getElementById('jt' + i).innerText = val + "/1200";
+  });
 
-      successBanner.textContent = `Xush kelibsiz, ${name}! Ro'yxatdan o'tish muvaffaqiyatli yakunlandi.`;
-      successBanner.style.display = 'block';
-      registerForm.reset();
-      genderHint.textContent = '';
-      manualGenderOverride = false;
-    });
-  </script>
-</body>
-</html>
+  // 3. Mashqlar foizi va 3 ta alohida yonboshlama shkala
+  let wP = Math.min(100, Math.round((st.km.walk / 5) * 100));
+  let fP = Math.min(100, Math.round((st.km.fast / 3) * 100));
+  let rP = Math.min(100, Math.round((st.km.run / 2) * 100));
+  let exAvg = Math.round((wP + fP + rP) / 3);
+  document.getElementById('hb-ex').style.width = exAvg + "%";
+  document.getElementById('ht-ex').innerText = exAvg + "%";
+  document.getElementById('ck-ex').innerText = exAvg >= 100 ? "✅" : "";
+  if (exAvg >= 100) document.getElementById('r-ex').classList.add('ok');
+
+  document.getElementById('wk-txt').innerText = `${st.km.walk} / 5 km`;
+  document.getElementById('wk-bar').style.width = wP + "%";
+  document.getElementById('fs-txt').innerText = `${st.km.fast} / 3 km`;
+  document.getElementById('fs-bar').style.width = fP + "%";
+  document.getElementById('rn-txt').innerText = `${st.km.run} / 2 km`;
+  document.getElementById('rn-bar').style.width = rP + "%";
+
+  document.getElementById('cal-cur').innerText = st.cal;
+  document.getElementById('cal-max').innerText = st.tCal;
+
+  // 4. START (JSST BMI)
+  const hm = st.height / 100;
+  const bmi = +(st.wStart / (hm * hm)).toFixed(1);
+  const idealMax = +(24.9 * hm * hm).toFixed(1);
+  const idealMin = +(18.5 * hm * hm).toFixed(1);
+  const over = Math.max(0, +(st.wStart - idealMax).toFixed(1));
+  document.getElementById('start-card').innerHTML = `
+    <div class="row"><span>👤 Ism / Username:</span><b>${st.fn} ${st.ln} (${st.un})</b></div>
+    <div class="row"><span>⚧ Jins va Yosh:</span><b>${gLabel}, ${st.age} yosh</b></div>
+    <div class="row"><span>📏 Bo‘y va Start vazn:</span><b>${st.height} sm • ${st.wStart} kg</b></div>
+    <div class="row"><span>🎯 Maqsad va Muddat:</span><b>${st.wGoal} kg (${st.dur})</b></div>
+  `;
+  document.getElementById('who-box').innerHTML = `
+    <b>🩺 JSST (Xalqaro sog‘liqni saqlash) tahlili:</b><br>
+    • Tana vazni indeksi (BMI): <b>${bmi}</b><br>
+    • Bo‘yingizga mos sog‘lom vazn oralig‘i: <b>${idealMin} – ${idealMax} kg</b><br>
+    • Ortiqcha vazn: <b style="color:#e11d48">${over > 0 ? '+' + over + ' kg ortiqcha vazn mavjud' : 'Sog‘lom me’yorda ✅'}</b>
+  `;
+
+  // 5. FINISH (Yonboshlama shkala)
+  const need = Math.max(1, st.wStart - st.wGoal);
+  const fPct = Math.min(100, Math.max(0, Math.round((lost / need) * 100)));
+  document.getElementById('sh-s').innerText = st.wStart + " kg";
+  document.getElementById('sh-g').innerText = st.wGoal + " kg";
+  document.getElementById('sh-lvl').innerText = grp.name;
+  document.getElementById('sh-bar').style.width = fPct + "%";
+  document.getElementById('sh-pct').innerText = fPct + "% bajarildi";
+  document.getElementById('sh-desc').innerText = `Hozirgi vazn: ${st.wCurr} kg • Yo‘qotildi: ${lost} kg • Marragacha: ${Math.max(0, +(st.wCurr - st.wGoal).toFixed(1))} kg qoldi`;
+
+  // 6. AQLLI TAROZI
+  document.getElementById('scale-metrics').innerHTML = `
+    <div class="g2">
+      <div class="row"><span>⚖️ Umumiy vazn:</span><b>${st.scaleData.w} kg</b></div>
+      <div class="row"><span>🔥 Ortiqcha yog‘:</span><b>${st.scaleData.fat}%</b></div>
+      <div class="row"><span>💧 Tana suvi:</span><b>${st.scaleData.wat}%</b></div>
