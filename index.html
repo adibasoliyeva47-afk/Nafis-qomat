@@ -1,151 +1,310 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nafis Qomat</title>
-<style>
-  body { font-family: system-ui, sans-serif; background: #f2fbf7; color: #1e293b; margin: 0; padding: 14px; }
-  .app { max-width: 480px; margin: 0 auto; background: #fff; padding: 18px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
-  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 14px; }
-  .bar-bg { width: 100%; height: 12px; background: #e2e8f0; border-radius: 8px; overflow: hidden; margin: 6px 0; }
-  .bar-fill { height: 100%; width: 0%; background: #10b981; transition: width 0.3s ease, background 0.3s ease; }
-  .bar-over { background: #ef4444 !important; }
-  .seg-wrap { display: flex; gap: 4px; width: 100%; height: 14px; margin: 6px 0; }
-  .seg { flex: 1; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
-  .seg-fill { height: 100%; width: 0%; background: #10b981; transition: width 0.3s ease; }
-  .banks { display: flex; gap: 8px; margin: 8px 0; }
-  .bank { flex: 1; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; text-align: center; font-size: 12px; }
-  .btn { background: #10b981; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
-  .btn-sm { padding: 5px 9px; font-size: 12px; }
-  .warn { color: #dc2626; font-size: 12px; display: none; margin-top: 4px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nafis Qomat — Ro'yxatdan o'tish</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f7f5 0%, #e1ece7 100%);
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      color: #0f766e;
+      margin-bottom: 6px;
+      word-wrap: break-word;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0f766e;
+    }
+
+    .gender-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .gender-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .gender-card input {
+      accent-color: #0f766e;
+      width: 16px;
+      height: 16px;
+    }
+
+    .gender-card:has(input:checked) {
+      border-color: #0f766e;
+      background-color: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: #0f766e;
+      min-height: 18px;
+    }
+
+    .error-text {
+      font-size: 0.85rem;
+      color: #dc2626;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background-color: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #115e59;
+    }
+
+    .success-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      background-color: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-<div class="app">
-  <div class="row">
-    <b>🦢 Nafis Qomat</b>
-    <span>⚡ <b id="hp">20</b> HP</span>
-  </div>
-
-  <!-- Kunlik vazifalar (Chapda ro'yxat, o'ngda foiz) -->
-  <div class="card">
-    <div style="font-weight:bold;margin-bottom:8px;">📋 Kunlik vazifalar</div>
-    <div class="row"><span>🥗 Ovqat tahlili</span><span id="pct-food">0%</span></div>
-    <div class="row"><span>💧 Suv tahlili (3600 ml)</span><span id="pct-water">0%</span></div>
-    <div class="row"><span>🏃♀ Mashqlar</span><span id="pct-move">0%</span></div>
-  </div>
-
-  <!-- Ovqat tahlili (3 bo'lakli shkala) -->
-  <div class="card">
-    <div class="row"><b>🥗 Ovqat tahlili</b><span><b id="kcal-tot">0</b> / 1800 kkal</span></div>
-    <div class="seg-wrap">
-      <div class="seg"><div id="f-bar1" class="seg-fill"></div></div>
-      <div class="seg"><div id="f-bar2" class="seg-fill"></div></div>
-      <div class="seg"><div id="f-bar3" class="seg-fill"></div></div>
+  <main class="container">
+    <div class="header">
+      <h1>Nafis Qomat</h1>
+      <p>Sog'lom hayot sari ilk qadam — ro'yxatdan o'ting</p>
     </div>
-    <div class="row">
-      <span>🌅 Nonushta (540 kkal)</span>
-      <div><button class="btn btn-sm" onclick="addMeal(1, 450, 540)">+450</button> <button class="btn btn-sm" onclick="addMeal(1, 600, 540)">+600</button></div>
-    </div>
-    <div class="row">
-      <span>☀ Tushlik (720 kkal)</span>
-      <div><button class="btn btn-sm" onclick="addMeal(2, 650, 720)">+650</button> <button class="btn btn-sm" onclick="addMeal(2, 800, 720)">+800</button></div>
-    </div>
-    <div class="row">
-      <span>🌙 Kechki (540 kkal)</span>
-      <div><button class="btn btn-sm" onclick="addMeal(3, 450, 540)">+450</button> <button class="btn btn-sm" onclick="addMeal(3, 600, 540)">+600</button></div>
-    </div>
-    <div id="food-warn" class="warn">⚠ Miqdordan oshib ketdi! Bu taom uchun HP berilmadi.</div>
-  </div>
 
-  <!-- Suv nazorati (3 ta 1200 ml banka) -->
-  <div class="card">
-    <div class="row"><b>💧 Suv nazorati</b><button class="btn btn-sm" onclick="addWater()">+200 ml (+2 HP)</button></div>
-    <div class="banks">
-      <div class="bank"><div id="b1-txt">0/1200</div><div class="bar-bg"><div id="b1-bar" class="bar-fill"></div></div>1-banka</div>
-      <div class="bank"><div id="b2-txt">0/1200</div><div class="bar-bg"><div id="b2-bar" class="bar-fill"></div></div>2-banka</div>
-      <div class="bank"><div id="b3-txt">0/1200</div><div class="bar-bg"><div id="b3-bar" class="bar-fill"></div></div>3-banka</div>
-    </div>
-  </div>
+    <form id="registerForm" novalidate>
+      <div class="form-group">
+        <label for="fullName">Ism va familiya</label>
+        <input type="text" id="fullName" placeholder="Masalan: Malika Karimova" required>
+        <span class="hint-text" id="genderHint"></span>
+      </div>
 
-  <!-- Kunlik mashqlar (Gorizontal shkalalar) -->
-  <div class="card">
-    <b>🏃♀ Kunlik mashqlar</b>
-    <div style="margin-top:8px;">
-      <div class="row"><span>🚶♀ Yurish (<b id="w1-t">0</b>/5 km)</span><button class="btn btn-sm" onclick="addEx(1)">+1 km (+2 HP)</button></div>
-      <div class="bar-bg"><div id="w1-bar" class="bar-fill"></div></div>
-    </div>
-    <div style="margin-top:8px;">
-      <div class="row"><span>🏃♀ Tez yurish (<b id="w2-t">0</b>/3 km)</span><button class="btn btn-sm" onclick="addEx(2)">+1 km (+3 HP)</button></div>
-      <div class="bar-bg"><div id="w2-bar" class="bar-fill"></div></div>
-    </div>
-    <div style="margin-top:8px;">
-      <div class="row"><span>🔥 Yugurish (<b id="w3-t">0</b>/2 km)</span><button class="btn btn-sm" onclick="addEx(3)">+1 km (+5 HP)</button></div>
-      <div class="bar-bg"><div id="w3-bar" class="bar-fill"></div></div>
-    </div>
-  </div>
-</div>
+      <div class="form-group">
+        <label>Jinsingiz</label>
+        <div class="gender-options">
+          <label class="gender-card">
+            <input type="radio" name="gender" value="female" id="genderFemale">
+            Ayol
+          </label>
+          <label class="gender-card">
+            <input type="radio" name="gender" value="male" id="genderMale">
+            Erkak
+          </label>
+        </div>
+      </div>
 
-<script>
-  let hp = 20, meals =, doneMeals = [false, false, false], water = 0, ex =;
+      <div class="form-group">
+        <label for="phone">Telefon raqam</label>
+        <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+      </div>
 
-  function addMeal(idx, cal, max) {
-    if (doneMeals[idx - 1]) return;
-    doneMeals[idx - 1] = true;
-    meals[idx - 1] = cal;
-    let bar = document.getElementById('f-bar' + idx);
-    bar.style.width = '100%';
-    if (cal > max) {
-      bar.classList.add('bar-over');
-      document.getElementById('food-warn').style.display = 'block';
-    } else {
-      hp += 10;
-    }
-    render();
-  }
+      <div class="form-group">
+        <label for="password">Parol</label>
+        <input type="password" id="password" placeholder="Kamida 6 ta belgi" required>
+      </div>
 
-  function addWater() {
-    if (water < 3600) { water += 200; hp += 2; render(); }
-  }
+      <div class="error-text" id="errorMessage"></div>
 
-  function addEx(type) {
-    const limits =, pts =;
-    if (ex[type - 1] < limits[type - 1]) {
-      ex[type - 1] += 1;
-      hp += pts[type - 1];
-      render();
-    }
-  }
+      <button type="submit" class="btn-submit">Ro'yxatdan o'tish</button>
 
-  function fmtPct(val) { return val >= 100 ? '100% ✅' : Math.round(val) + '%'; }
+      <div class="success-banner" id="successBanner"></div>
+    </form>
+  </main>
 
-  function render() {
-    document.getElementById('hp').textContent = hp;
-    let totKcal = meals[0] + meals[1] + meals[2];
-    document.getElementById('kcal-tot').textContent = totKcal;
+  <script>
+    const fullNameInput = document.getElementById('fullName');
+    const genderFemale = document.getElementById('genderFemale');
+    const genderMale = document.getElementById('genderMale');
+    const genderHint = document.getElementById('genderHint');
+    const registerForm = document.getElementById('registerForm');
+    const errorMessage = document.getElementById('errorMessage');
+    const successBanner = document.getElementById('successBanner');
 
-    let mCount = doneMeals.filter(Boolean).length;
-    document.getElementById('pct-food').textContent = fmtPct((mCount / 3) * 100);
-    document.getElementById('pct-water').textContent = fmtPct((water / 3600) * 100);
+    let manualGenderOverride = false;
 
-    let movePct = ((ex[0]/5 + ex[1]/3 + ex[2]/2) / 3) * 100;
-    document.getElementById('pct-move').textContent = fmtPct(movePct);
+    [genderFemale, genderMale].forEach(radio => {
+      radio.addEventListener('change', () => {
+        manualGenderOverride = true;
+        genderHint.textContent = '';
+      });
+    });
 
-    for (let i = 0; i < 3; i++) {
-      let bVal = Math.max(0, Math.min(1200, water - i * 1200));
-      document.getElementById('b' + (i+1) + '-txt').textContent = bVal + '/1200';
-      document.getElementById('b' + (i+1) + '-bar').style.width = (bVal / 1200 * 100) + '%';
+    function detectGender(nameStr) {
+      const cleaned = nameStr.trim().toLowerCase();
+      if (!cleaned) return null;
+
+      const parts = cleaned.split(/\s+/);
+      const firstName = parts[0];
+      const lastName = parts.length > 1 ? parts[parts.length - 1] : '';
+
+      if (lastName.endsWith('ova') || lastName.endsWith('eva') || lastName.endsWith('qizi')) {
+        return 'female';
+      }
+      if (lastName.endsWith('ov') || lastName.endsWith('ev') || lastName.endsWith("o'g'li") || lastName.endsWith('ogli')) {
+        return 'male';
+      }
+
+      const maleExceptions = ['mustafo', 'murtazo', 'muso', 'iso', 'yahyo', 'zakariyo', 'abdu', 'ulugbek', 'otabek', 'jasur', 'sardor'];
+      if (maleExceptions.includes(firstName) || firstName.endsWith('bek') || firstName.endsWith('jon') || firstName.endsWith('ullo') || firstName.endsWith('din')) {
+        return 'male';
+      }
+
+      if (firstName.endsWith('a') || firstName.endsWith('oy') || firstName.endsWith('xon') || firstName.endsWith('bonu') || firstName.endsWith('gul')) {
+        return 'female';
+      }
+
+      return null;
     }
 
-    const limits =;
-    for (let i = 0; i < 3; i++) {
-      document.getElementById('w' + (i+1) + '-t').textContent = ex[i];
-      document.getElementById('w' + (i+1) + '-bar').style.width = (ex[i] / limits[i] * 100) + '%';
-    }
-  }
-</script>
+    fullNameInput.addEventListener('input', (e) => {
+      if (manualGenderOverride) return;
+
+      const detected = detectGender(e.target.value);
+      if (detected === 'female') {
+        genderFemale.checked = true;
+        genderHint.textContent = 'Jins avtomatik aniqlandi: Ayol';
+      } else if (detected === 'male') {
+        genderMale.checked = true;
+        genderHint.textContent = 'Jins avtomatik aniqlandi: Erkak';
+      } else {
+        genderHint.textContent = '';
+      }
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMessage.textContent = '';
+      successBanner.style.display = 'none';
+
+      const name = fullNameInput.value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+
+      if (name.length < 3) {
+        errorMessage.textContent = "Iltimos, to'liq ismingizni kiriting.";
+        return;
+      }
+
+      if (!gender) {
+        errorMessage.textContent = "Iltimos, jinsingizni tanlang.";
+        return;
+      }
+
+      const digitsOnly = phone.replace(/\D/g, '');
+      if (digitsOnly.length < 9) {
+        errorMessage.textContent = "Telefon raqam noto'g'ri kiritildi.";
+        return;
+      }
+
+      if (password.length < 6) {
+        errorMessage.textContent = "Parol kamida 6 ta belgidan iborat bo'lishi kerak.";
+        return;
+      }
+
+      const userData = {
+        fullName: name,
+        gender: gender,
+        phone: phone,
+        registeredAt: new Date().toISOString()
+      };
+      localStorage.setItem('nafisQomatUser', JSON.stringify(userData));
+
+      successBanner.textContent = `Xush kelibsiz, ${name}! Ro'yxatdan o'tish muvaffaqiyatli yakunlandi.`;
+      successBanner.style.display = 'block';
+      registerForm.reset();
+      genderHint.textContent = '';
+      manualGenderOverride = false;
+    });
+  </script>
 </body>
 </html>
