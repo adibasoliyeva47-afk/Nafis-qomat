@@ -373,11 +373,10 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
         </div>
       </div>
 
-      <!-- 10. YORLIQLAR (BOSILADIGAN NISHONLAR) -->
+           <!-- 10. YORLIQLAR (ALOHIDA MODAL OYNALI) -->
       <div id="s-badge" class="sec">
         <div class="box">
-          <b>🏅 YORLIQLAR (Ustiga bossangiz sharti va mukofoti chiqadi)</b>
-          <div id="badge-detail" style="display:none;margin-top:10px;background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:14px;font-size:12px"></div>
+          <b>🏅 YORLIQLAR (Batafsil ko‘rish uchun ustiga bosing)</b>
           <p style="font-size:12px;color:#d97706;margin-top:10px;font-weight:700">🔥 1. Kunlik seriya (Streak)</p>
           <div class="bgrid" id="bg-st"></div>
           <p style="font-size:12px;color:#d97706;margin-top:12px;font-weight:700">⚖️ 2. Yo‘qotilgan vazn (-kg)</p>
@@ -386,6 +385,20 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
           <div class="bgrid" id="bg-tm"></div>
           <p style="font-size:12px;color:#d97706;margin-top:12px;font-weight:700">👥 4. Do‘stlar, Baholash va Fikr</p>
           <div class="bgrid" id="bg-soc"></div>
+        </div>
+      </div>
+
+      <!-- YORLIQ ICHKI OYNASI (MODAL) -->
+      <div id="badge-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:100;align-items:center;justify-content:center;padding:16px">
+        <div class="card-w" style="max-width:380px">
+          <div id="bm-icon" style="font-size:54px;margin-bottom:8px"></div>
+          <h3 id="bm-title" style="color:#0f172a"></h3>
+          <p id="bm-stat" style="font-size:12px;font-weight:700;margin:6px 0"></p>
+          <div style="background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:14px;margin:10px 0;font-size:13px">
+            <div>🎁 Mukofot: <b style="color:#d97706" id="bm-rew"></b></div>
+            <div style="margin-top:6px;color:#475569" id="bm-cond"></div>
+          </div>
+          <button type="button" class="btn" onclick="document.getElementById('badge-modal').style.display='none'">← Orqaga</button>
         </div>
       </div>
 
@@ -408,7 +421,7 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
         </div>
       </div>
 
-      <!-- 12. MUVAFFAQIYAT (HAR 7 KUNDA VAZN KIRITISH + 3 KG UCHUN +7 KUN PREMIUM) -->
+      <!-- 12. MUVAFFAQIYAT -->
       <div id="s-succ" class="sec">
         <div class="box">
           <b>🌟 MUVAFFAQIYAT — Har 7 kunlik tarozi tahlili</b>
@@ -420,7 +433,7 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
         </div>
       </div>
 
-      <!-- 13. STATISTIKA (10 KG LIK 11 TA GURUH + TOP-3 VA KEYINGI GURUH) -->
+      <!-- 13. STATISTIKA -->
       <div id="s-stat" class="sec">
         <div class="box" style="background:#f0fdf4;border:1px solid #bbf7d0">
           <b style="color:#059669">🏷️ Sizning vazn guruhingiz va o‘rningiz</b>
@@ -432,27 +445,56 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
         </div>
       </div>
 
-      <!-- 14. ESLATMALAR (HAR 7 KUNDA 06:00 - 08:00 TAROZI ESLATMASI) -->
+      <!-- 14. ESLATMALAR (HAMMASI BUDILNIKLI) -->
       <div id="s-rem" class="sec">
         <div class="box">
-          <b>🔔 ESLATMALAR VA 7 KUNLIK TAROZI SOZLAMASI</b>
-          <div class="row ok">
-            <div><b>⚖️ Har 7 kunda ertalabki tarozi eslatmasi</b><br><small>06:00 – 08:00 oralig‘ida</small></div>
-            <input type="time" id="scale-time" value="07:00" min="06:00" max="08:00" style="width:auto;margin:0" onchange="saveScaleTime()">
-          </div>
-          <div class="row"><span>🌅 08:00 — Nonushta va 1-stakan suv</span><b>Yoqilgan ✅</b></div>
-          <div class="row"><span>💧 Har 1.5 soatda — Suv bankasi (+200 ml)</span><b>Yoqilgan ✅</b></div>
-          <div class="row"><span>🏃‍♀️ 18:00 — Yurish, Tez yurish va Yugurish</span><b>Yoqilgan ✅</b></div>
+          <b>🔔 BUDILNIKLI ESLATMALAR (Vaqtni o‘zingiz sozlang)</b>
+          <div id="alarms-box" style="margin-top:8px"></div>
         </div>
       </div>
 
-      <!-- 15. TARIFLAR -->
+      <!-- 15. TARIFLAR VA KARTA ULASH -->
       <div id="s-plan" class="sec">
+        <div class="box" style="background:linear-gradient(135deg,#ecfdf5,#fff);border:2px solid #10b981">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><small style="color:#64748b">JORIY FAOL TARIFINGIZ</small><h3 style="color:#059669" id="cur-pl">Standart (Bepul)</h3></div>
+            <div style="text-align:right"><small style="color:#64748b">QOLGAN MUDDAT</small><h3 style="color:#d97706"><span id="plan-left">30</span> kun qoldi</h3></div>
+          </div>
+          <div id="bonus-box" style="display:none;margin-top:10px;padding:10px;background:#fffbeb;border:1px solid #f59e0b;border-radius:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <b style="color:#b45309">🎁 + <span id="prem-days">0</span> kun Bonus Premium</b>
+              <button type="button" class="btn btn-gold" id="bonus-btn" style="width:auto;margin:0;padding:6px 12px" onclick="activateBonus()">Faollashtirish</button>
+            </div>
+            <small id="bonus-note" style="color:#64748b;display:block;margin-top:4px">Joriy tarif muddati tugagandan so‘ng faollashadi</small>
+          </div>
+        </div>
+
         <div class="box">
-          <b>💎 OBUNA VA TARIFLAR (Joriy: <span style="color:#059669" id="cur-pl">Standart</span> • Bonus Premium: <span id="prem-days">0</span> kun)</b>
-          <div class="row"><div><b>🌱 Nafis qomat standart</b><br><small>1-oy Bepul</small></div><b style="color:#059669">Faol</b></div>
-          <div class="row"><div><b>🌿 Doimiy (1 oylik / 3 oylik)</b><br><small>39 000 so‘m / 99 000 so‘m</small></div><button type="button" class="btn" style="width:auto;margin:0;padding:6px 12px" onclick="buyPl('Doimiy')">Tanlash</button></div>
-          <div class="row" style="border-color:#f59e0b;background:#fffbeb"><div><b style="color:#b45309">👑 Premium (1 oylik / 3 oylik)</b><br><small>59 000 so‘m / 149 000 so‘m</small></div><button type="button" class="btn btn-gold" style="width:auto;margin:0;padding:6px 12px" onclick="buyPl('Premium')">Tanlash</button></div>
+          <b>💳 To‘lov kartasini ulash (Uzcard / Humo / Visa)</b>
+          <div class="g2">
+            <input type="text" id="card-num" maxlength="19" placeholder="8600 •••• •••• ••••">
+            <input type="text" id="card-exp" maxlength="5" placeholder="MM/YY (08/28)">
+          </div>
+          <button type="button" class="btn btn-blue" onclick="saveCard()">💳 Kartani ulash</button>
+          <p id="card-stat" style="font-size:12px;color:#059669;margin-top:6px"></p>
+        </div>
+
+        <div class="box">
+          <b>💎 Tariflar va ularning to‘liq imkoniyatlari</b>
+          <div class="plan">
+            <div style="display:flex;justify-content:space-between"><b style="color:#059669">🌱 Nafis qomat standart</b><b>Bepul (1-oy)</b></div>
+            <ul><li>Kunlik vazifalar va kaloriya nazorati</li><li>AI ovqat tahlilchisi (rasm va matn)</li><li>Suv bankalari (3×1200 ml) va GPS/Dorojka mashqlari</li><li>Umumiy raqobat va 10 kg lik vazn guruhlari</li></ul>
+          </div>
+          <div class="plan">
+            <div style="display:flex;justify-content:space-between"><b>🌿 Nafis Qomat doimiy</b><b>39 000 so‘m/oy • 99 000 so‘m/3 oy</b></div>
+            <ul><li>Standart tarifdagi barcha imkoniyatlar (cheklovsiz)</li><li>Barcha 70+ nishonlar va haftalik tarozi tahlili</li><li>Do‘stlar ligasi va to‘liq statistika</li></ul>
+            <button type="button" class="btn" onclick="buyPl('Doimiy')">Tarifga o‘tish</button>
+          </div>
+          <div class="plan vip">
+            <div style="display:flex;justify-content:space-between"><b style="color:#b45309">👑 Nafis qomat premium</b><b>59 000 so‘m/oy • 149 000 so‘m/3 oy</b></div>
+            <ul><li><b>🩺 Shaxsiy AI Dietolog (24/7 yozma va ovozli chat)</b></li><li><b>⚖️ Aqlli tarozi tarkibi bo‘yicha shaxsiy tavsiyalar</b></li><li>Doimiy tarifdagi barcha imkoniyatlar + Super Liga</li></ul>
+            <button type="button" class="btn btn-gold" onclick="buyPl('Premium')">Premiumga o‘tish</button>
+          </div>
         </div>
       </div>
 
@@ -698,110 +740,55 @@ function render() {
   document.getElementById('cur-pl').innerText = st.plan;
   document.getElementById('prem-days').innerText = st.premDays;
 }
-function showBadge(title, reward, cond, unlocked) {
-  const box = document.getElementById('badge-detail');
-  box.style.display = 'block';
-  box.innerHTML = `<b>${title}</b> (${unlocked ? '✅ Olingan' : '🔒 Hali olinmagan'})<br>🎁 Mukofot: <b style="color:#d97706">${reward}</b><br>📌 Sharti: ${cond}`;
+function inviteNet(net) {
+  const link = encodeURIComponent("https://t.me");
+  const msg = encodeURIComponent("Nafis Qomat AI ilovasida birga sog‘lom ozamiz va musobaqalashamiz! Qo‘shiling:");
+  st.friends.push(`${net} do‘st #${st.friends.length + 1}`);
+  addLog(`${net} orqali do‘st taklif qilindi`, 30);
+  save();
+  if (net === 'Telegram') window.open(`https://t.me{link}&text=${msg}`, '_blank');
+  else if (net === 'WhatsApp') window.open(`https://whatsapp.com{msg}%20${link}`, '_blank');
+  else if (net === 'SMS') window.location.href = `sms:?body=${msg}%20${link}`;
+  else if (net === 'Email') window.location.href = `mailto:?subject=Nafis%20Qomat&body=${msg}%20${link}`;
+  else { navigator.clipboard.writeText(decodeURIComponent(link)); window.open("https://instagram.com", "_blank"); }
 }
 
-function addWater() {
-  if (st.water < 3600) {
-    st.water += 200;
-    addLog(`Suv ichildi (${st.water} ml)`, st.water === 3600 ? 6 : 2);
-    save();
-  }
+function renderAlarms() {
+  if (!st.alarms) st.alarms = [
+    { id: 'w', name: '⚖️ 7 kunlik ertalabki tarozi', time: '07:00', on: true },
+    { id: 'b', name: '🌅 Nonushta vaqti', time: '08:00', on: true },
+    { id: 'wt', name: '💧 Suv ichish eslatmasi', time: '10:30', on: true },
+    { id: 'l', name: '☀️ Tushlik vaqti', time: '13:00', on: true },
+    { id: 'ex', name: '🏃‍♀️ Kunlik mashq budilnigi', time: '18:00', on: true },
+    { id: 'd', name: '🌙 Kechki ovqat vaqti', time: '19:30', on: true }
+  ];
+  document.getElementById('alarms-box').innerHTML = st.alarms.map((a, idx) => `
+    <div class="row ${a.on?'ok':''}">
+      <div><b>${a.name}</b><br><small style="color:#64748b">${a.on ? '⏰ Budilnik yoqilgan' : 'O‘chirilgan'}</small></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <input type="time" value="${a.time}" style="width:auto;margin:0;padding:6px" onchange="st.alarms[${idx}].time=this.value;save()">
+        <input type="checkbox" ${a.on?'checked':''} style="width:18px;height:18px;margin:0" onchange="st.alarms[${idx}].on=this.checked;save()">
+      </div>
+    </div>
+  `).join('');
 }
 
-function addKm(type, kmVal) {
-  const rate = type === 'walk' ? 2 : (type === 'fast' ? 3 : 5);
-  st.km[type] = +(st.km[type] + kmVal).toFixed(2);
-  const hp = Math.round(kmVal * rate);
-  if (hp > 0) addLog(`${type} (${kmVal} km)`, hp);
+function saveCard() {
+  const num = document.getElementById('card-num').value.trim();
+  const exp = document.getElementById('card-exp').value.trim();
+  if (num.length < 16 || !exp) return alert("Karta raqami (16 raqam) va muddatini to‘liq kiriting!");
+  st.card = "•••• " + num.slice(-4);
+  document.getElementById('card-stat').innerText = "✅ Ulangan karta: " + st.card;
   save();
 }
 
-function addExtraKm() {
-  const t = document.getElementById('gps-type').value;
-  const v = parseFloat(prompt("Normadan ortiqcha yurgan masofangizni kiriting (km):"));
-  if (v > 0) addKm(t, v);
-}
-
-function toggleGPS() {
-  const btn = document.getElementById('gps-btn');
-  const stat = document.getElementById('gps-stat');
-  if (!gpsWatch) {
-    if (!navigator.geolocation) return alert("Telefoningizda GPS yoqilmagan!");
-    gpsDist = 0; gpsStart = null;
-    btn.innerText = "⏹️ GPS To‘xtatish va Saqlash";
-    gpsWatch = navigator.geolocation.watchPosition(pos => {
-      const { latitude, longitude } = pos.coords;
-      if (gpsStart) {
-        const dLat = (latitude - gpsStart.lat) * 111.32;
-        const dLon = (longitude - gpsStart.lon) * 111.32 * Math.cos(latitude * Math.PI / 180);
-        const step = Math.sqrt(dLat * dLat + dLon * dLon);
-        if (step > 0.005) { gpsDist += step; gpsStart = { lat: latitude, lon: longitude }; }
-      } else { gpsStart = { lat: latitude, lon: longitude }; }
-      stat.innerText = `📡 GPS faol: ${gpsDist.toFixed(2)} km bosib o‘tildi`;
-    }, err => alert("GPS ruxsatini yoqing!"), { enableHighAccuracy: true });
-  } else {
-    navigator.geolocation.clearWatch(gpsWatch);
-    gpsWatch = null;
-    btn.innerText = "▶️ GPS Boshlash";
-    const t = document.getElementById('gps-type').value;
-    if (gpsDist > 0.05) addKm(t, +gpsDist.toFixed(2));
-    stat.innerText = "Holat: Tayyor (0.00 km)";
-  }
-}
-
-function submitWeeklyWeight() {
-  const nw = parseFloat(document.getElementById('wk-weight').value);
-  if (!nw || nw <= 0) return alert("Yangi vazningizni kiriting!");
-  const diff = +(st.wCurr - nw).toFixed(1);
-  st.wCurr = nw; st.scaleData.w = nw;
-  const daily = +(diff / 7).toFixed(2);
-  let bonusTxt = "";
-  if (diff >= 3.0) {
-    st.premDays += 7;
-    st.plan = "Premium (+7 kun bonus)";
-    bonusTxt = `<br><b style="color:#b45309">👑 SUPER MUKOFOT: 1 haftada 3+ kg ozganingiz uchun keyingi oyga +7 kun BEPUL Premium berildi!</b>`;
-  }
-  addLog(`7 kunlik tarozi natijasi (${nw} kg)`, 15);
+function activateBonus() {
+  st.bonusQueued = true;
+  document.getElementById('bonus-btn').innerText = "Navbatga qo‘yildi ✅";
+  document.getElementById('bonus-note').innerText = "Joriy tarif muddati tugashi bilan avtomatik ishga tushadi!";
   save();
-  const rep = document.getElementById('wk-report');
-  rep.style.display = 'block';
-  rep.innerHTML = `<b>📊 Haftalik AI Tahlil:</b><br>• Siz ushbu haftada <b>${diff > 0 ? '-' + diff : '+' + Math.abs(diff)} kg</b> o‘zgarish qildingiz.<br>• Kunlik o‘rtacha natija: <b>~${daily} kg / kun</b>.<br>• Hafta davomida to‘g‘ri ovqatlanish va harakat intizomingiz a’lo darajada!${bonusTxt}`;
 }
 
-async function connectScale() {
-  if (!navigator.bluetooth) return alert("Ushbu brauzerda Bluetooth qo‘llab-quvvatlanmaydi (Android/Kompyuter Chrome'dan kiring yoki tarozi ekranini rasmga oling).");
-  try {
-    const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: ['weight_scale'] }], optionalServices: ['body_composition'] });
-    alert("Aqlli tarozi ulandi: " + (dev.name || "Smart Scale") + ". Taroziga chiqing!");
-  } catch (e) { alert("Bluetooth tarozi topilmadi yoki bekor qilindi."); }
-}
-
-function renderComp(p) {
-  const m = p === 'week' ? 1 : (p === 'month' ? 3 : 8);
-  const names = st.gender === 'male' ? ["Sardor M.", "Jamshid K.", "Bekzod R."] : ["Madina K.", "Dilnoza R.", "Nilufar T."];
-  const arr = [{ n: st.fn + " (Siz)", hp: st.hp, me: 1 }, { n: names.shift(), hp: 310 * m }, { n: names.shift(), hp: 230 * m }, { n: names.shift(), hp: 170 * m }].sort((a, b) => b.hp - a.hp);
-  document.getElementById('comp-list').innerHTML = arr.map((u, i) => `<div class="row ${u.me?'ok':''}"><span>#${i+1} <b>${u.n}</b></span><b style="color:#d97706">${u.hp} HP</b></div>`).join('');
-}
-
-function renderRes(p) {
-  const lost = Math.max(0, +(st.wStart - st.wCurr).toFixed(1));
-  const m = p === 'week' ? 1 : (p === 'month' ? 2.5 : 5);
-  const names = st.gender === 'male' ? ["Sardor M.", "Jamshid K.", "Bekzod R."] : ["Madina K.", "Dilnoza R.", "Nilufar T."];
-  const arr = [{ n: st.fn + " (Siz)", kg: lost, me: 1 }, { n: names.shift(), kg: +(1.9 * m).toFixed(1) }, { n: names.shift(), kg: +(1.4 * m).toFixed(1) }].sort((a, b) => b.kg - a.kg);
-  document.getElementById('res-list').innerHTML = arr.map((u, i) => `<div class="row ${u.me?'ok':''}"><span>#${i+1} <b>${u.n}</b></span><b style="color:#059669">-${u.kg} kg</b></div>`).join('');
-}
-
-function loadYT() {
-  const url = document.getElementById('yt-url').value.trim();
-  const m = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-  if (!m) return alert("To‘g‘ri YouTube ssilkasini kiriting!");
-  const src = "https" + "://https://youtube.com" + m.pop();
-  document.getElementById('yt-box').innerHTML = `<iframe width="100%" height="210" style="border-radius:14px;border:none" src="${src}" allowfullscreen></iframe><button type="button" class="btn" onclick="addLog('Video mashq bajarildi',15);save()">✅ Video mashqni bajardim (+15 HP)</button>`;
-}
 
 function inviteNet(net) {
   st.friends.push(`${net} do‘st #${st.friends.length + 1}`);
