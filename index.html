@@ -585,3 +585,313 @@ function render() {
       <div class="row"><span>⚖️ Umumiy vazn:</span><b>${st.scaleData.w} kg</b></div>
       <div class="row"><span>🔥 Ortiqcha yog‘:</span><b>${st.scaleData.fat}%</b></div>
       <div class="row"><span>💧 Tana suvi:</span><b>${st.scaleData.wat}%</b></div>
+      <div class="row"><span>💪 Mushak massasi:</span><b>${st.scaleData.mus} kg</b></div>
+    </div>
+  `;
+
+  document.getElementById('comp-gen').innerText = gLabel;
+  document.getElementById('res-gen').innerText = gLabel;
+  renderComp('week'); renderRes('week');
+
+  document.getElementById('xp-tot').innerText = st.hp;
+  document.getElementById('xp-log').innerHTML = st.logs.map(l => `<div class="row"><span>${l.t} <small style="color:#94a3b8">(${l.d})</small></span><b style="color:#059669">${l.x}</b></div>`).join('');
+
+  const stB = [{i:'🌱',n:'1-kun Start',x:'+20 HP',c:'Ilovaga birinchi kun kirish',o:1},{i:'🔥',n:'3 kun',x:'+30 HP',c:'Ketma-ket 3 kun vazifalarni bajarish',o:st.streak>=3},{i:'⚡',n:'7 kun',x:'+50 HP',c:'Ketma-ket 7 kun faol bo‘lish',o:st.streak>=7},{i:'🌙',n:'30 kun',x:'+150 HP',c:'1 oy davomida seriyani uzmaslik',o:st.streak>=30},{i:'💯',n:'100 kun',x:'+200 HP',c:'100 kunlik intizom',o:st.streak>=100},{i:'🏆',n:'365 kun',x:'+300 HP',c:'1 yillik natija',o:st.streak>=365},{i:'💎',n:'700 kun',x:'+400 HP',c:'700 kunlik rekord',o:st.streak>=700},{i:'👑',n:'1000 kun',x:'+1500 HP',c:'Afsonaviy 1000 kun',o:st.streak>=1000}];
+  const wgB = [{i:'🪶',n:'-1 kg',x:'+20 HP',c:'Ilk 1 kg vazn tashlash',o:lost>=1},{i:'🍃',n:'-1.5 kg',x:'+30 HP',c:'1.5 kg vazn yo‘qotish',o:lost>=1.5},{i:'✨',n:'-2 kg',x:'+50 HP',c:'2 kg vazn yo‘qotish',o:lost>=2},{i:'🌸',n:'-3 kg',x:'+70 HP',c:'3 kg vazn yo‘qotish',o:lost>=3},{i:'🦋',n:'-5 kg',x:'+100 HP',c:'5 kg vazn tashlash',o:lost>=5},{i:'🦢',n:'-15 kg',x:'+150 HP',c:'15 kg vazn tashlash',o:lost>=15},{i:'👑',n:'-50 kg',x:'+400 HP',c:'50 kg vazn tashlash',o:lost>=50},{i:'🌌',n:'-60 kg',x:'+500 HP',c:'60 kg mutlaq rekord',o:lost>=60}];
+  const tmB = [{i:'⏳',n:'1.5 soat/kun',x:'+20 HP',c:'Bir kunda 1.5 soat ilovadan foydalanish',o:st.minsToday>=90},{i:'🔥',n:'3+ soat/kun',x:'+40 HP',c:'Bir kunda 3 soatdan ortiq foydalanish',o:st.minsToday>=180},{i:'💎',n:'6 soat/kun',x:'+80 HP',c:'Bir kunda 6 soat faol nazorat',o:st.minsToday>=360},{i:'📅',n:'7 soat/hafta',x:'+50 HP',c:'Bir haftada 7 soat foydalanish',o:st.minsWeek>=420},{i:'🚀',n:'15 soat/hafta',x:'+100 HP',c:'Bir haftada 15 soat foydalanish',o:st.minsWeek>=900},{i:'👑',n:'30 soat/hafta',x:'+200 HP',c:'Bir haftada 30 soat foydalanish',o:st.minsWeek>=1800}];
+  const scB = [{i:'🤝',n:'1 do‘st',x:'+30 HP',c:'1 nafar do‘stni ilovaga taklif qilish',o:st.friends.length>=1},{i:'👯‍♀️',n:'5 do‘st',x:'+100 HP',c:'5 nafar do‘stni taklif qilish',o:st.friends.length>=5},{i:'🌟',n:'10 do‘st',x:'+250 HP',c:'10 nafar do‘stni taklif qilish',o:st.friends.length>=10},{i:'⭐',n:'Baholovchi',x:'+10 HP',c:'Ilovani baholash',o:st.rated},{i:'💡',n:'Fikr muallifi',x:'+10 HP',c:'Taklif va fikr bildirish',o:st.fed}];
+
+  const drawB = arr => arr.map(b => `<div class="bb ${b.o?'on':''}" onclick="showBadge('${b.i} ${b.n}','${b.x}','${b.c}',${b.o})"><b>${b.i}</b><br>${b.n}</div>`).join('');
+  document.getElementById('bg-st').innerHTML = drawB(stB);
+  document.getElementById('bg-wg').innerHTML = drawB(wgB);
+  document.getElementById('bg-tm').innerHTML = drawB(tmB);
+  document.getElementById('bg-soc').innerHTML = drawB(scB);
+
+  document.getElementById('fr-list').innerHTML = st.friends.length ? st.friends.map((f,i) => `<div class="row"><span>#${i+1} ${f}</span><b style="color:#059669">Faol</b></div>`).join('') : '<p style="font-size:12px;color:#64748b">Hali do‘stlar taklif qilinmagan.</p>';
+  document.getElementById('succ-list').innerHTML = st.succ.map(s => `<div class="row ok"><span>🌟 ${s}</span></div>`).join('');
+
+  const toTop3 = Math.max(0, +(2.5 - lost).toFixed(1));
+  const to1st = Math.max(0, +(4.8 - lost).toFixed(1));
+  const toNextGrp = Math.max(0, +(st.wCurr - grp.nextW).toFixed(1));
+  document.getElementById('grp-board').innerHTML = `
+    • Siz hozir <b>${grp.name}</b> (${gLabel}) ichida <b>#4-o‘rindasiz</b>.<br>
+    • Guruhda kuchli uchlikka (TOP-3) kirish uchun: <b>${toTop3 > 0 ? toTop3 + ' kg' : 'Siz TOP-3 dasiz! ✅'}</b><br>
+    • Guruhda 1-o‘ringa chiqish uchun: <b>${to1st > 0 ? to1st + ' kg' : 'Siz 1-o‘rindasiz! 🥇'}</b><br>
+    • Keyingi <b>${grp.nextName}</b> guruhiga o‘tish uchun: <b>${toNextGrp} kg</b> vazn tashlashingiz kerak!
+  `;
+
+  document.getElementById('stat-box').innerHTML = `
+    <div class="row"><span>⚖️ Yo‘qotilgan vazn:</span><b>-${lost} kg</b></div>
+    <div class="row"><span>⏱️ Ilovadagi faollik:</span><b>Bugun ${st.minsToday} daq / Hafta ${st.minsWeek} daq</b></div>
+    <div class="row"><span>📅 Kirgan kunlar:</span><b>${st.daysActive} kun</b></div>
+    <div class="row"><span>👥 Taklif qilingan do‘stlar:</span><b>${st.friends.length} nafar</b></div>
+    <div class="row"><span>🩺 Dietolog maslahatlari:</span><b>${st.dietCount} marta</b></div>
+  `;
+  document.getElementById('cur-pl').innerText = st.plan;
+  document.getElementById('prem-days').innerText = st.premDays;
+}
+function showBadge(title, reward, cond, unlocked) {
+  const box = document.getElementById('badge-detail');
+  box.style.display = 'block';
+  box.innerHTML = `<b>${title}</b> (${unlocked ? '✅ Olingan' : '🔒 Hali olinmagan'})<br>🎁 Mukofot: <b style="color:#d97706">${reward}</b><br>📌 Sharti: ${cond}`;
+}
+
+function addWater() {
+  if (st.water < 3600) {
+    st.water += 200;
+    addLog(`Suv ichildi (${st.water} ml)`, st.water === 3600 ? 6 : 2);
+    save();
+  }
+}
+
+function addKm(type, kmVal) {
+  const rate = type === 'walk' ? 2 : (type === 'fast' ? 3 : 5);
+  st.km[type] = +(st.km[type] + kmVal).toFixed(2);
+  const hp = Math.round(kmVal * rate);
+  if (hp > 0) addLog(`${type} (${kmVal} km)`, hp);
+  save();
+}
+
+function addExtraKm() {
+  const t = document.getElementById('gps-type').value;
+  const v = parseFloat(prompt("Normadan ortiqcha yurgan masofangizni kiriting (km):"));
+  if (v > 0) addKm(t, v);
+}
+
+function toggleGPS() {
+  const btn = document.getElementById('gps-btn');
+  const stat = document.getElementById('gps-stat');
+  if (!gpsWatch) {
+    if (!navigator.geolocation) return alert("Telefoningizda GPS yoqilmagan!");
+    gpsDist = 0; gpsStart = null;
+    btn.innerText = "⏹️ GPS To‘xtatish va Saqlash";
+    gpsWatch = navigator.geolocation.watchPosition(pos => {
+      const { latitude, longitude } = pos.coords;
+      if (gpsStart) {
+        const dLat = (latitude - gpsStart.lat) * 111.32;
+        const dLon = (longitude - gpsStart.lon) * 111.32 * Math.cos(latitude * Math.PI / 180);
+        const step = Math.sqrt(dLat * dLat + dLon * dLon);
+        if (step > 0.005) { gpsDist += step; gpsStart = { lat: latitude, lon: longitude }; }
+      } else { gpsStart = { lat: latitude, lon: longitude }; }
+      stat.innerText = `📡 GPS faol: ${gpsDist.toFixed(2)} km bosib o‘tildi`;
+    }, err => alert("GPS ruxsatini yoqing!"), { enableHighAccuracy: true });
+  } else {
+    navigator.geolocation.clearWatch(gpsWatch);
+    gpsWatch = null;
+    btn.innerText = "▶️ GPS Boshlash";
+    const t = document.getElementById('gps-type').value;
+    if (gpsDist > 0.05) addKm(t, +gpsDist.toFixed(2));
+    stat.innerText = "Holat: Tayyor (0.00 km)";
+  }
+}
+
+function submitWeeklyWeight() {
+  const nw = parseFloat(document.getElementById('wk-weight').value);
+  if (!nw || nw <= 0) return alert("Yangi vazningizni kiriting!");
+  const diff = +(st.wCurr - nw).toFixed(1);
+  st.wCurr = nw; st.scaleData.w = nw;
+  const daily = +(diff / 7).toFixed(2);
+  let bonusTxt = "";
+  if (diff >= 3.0) {
+    st.premDays += 7;
+    st.plan = "Premium (+7 kun bonus)";
+    bonusTxt = `<br><b style="color:#b45309">👑 SUPER MUKOFOT: 1 haftada 3+ kg ozganingiz uchun keyingi oyga +7 kun BEPUL Premium berildi!</b>`;
+  }
+  addLog(`7 kunlik tarozi natijasi (${nw} kg)`, 15);
+  save();
+  const rep = document.getElementById('wk-report');
+  rep.style.display = 'block';
+  rep.innerHTML = `<b>📊 Haftalik AI Tahlil:</b><br>• Siz ushbu haftada <b>${diff > 0 ? '-' + diff : '+' + Math.abs(diff)} kg</b> o‘zgarish qildingiz.<br>• Kunlik o‘rtacha natija: <b>~${daily} kg / kun</b>.<br>• Hafta davomida to‘g‘ri ovqatlanish va harakat intizomingiz a’lo darajada!${bonusTxt}`;
+}
+
+async function connectScale() {
+  if (!navigator.bluetooth) return alert("Ushbu brauzerda Bluetooth qo‘llab-quvvatlanmaydi (Android/Kompyuter Chrome'dan kiring yoki tarozi ekranini rasmga oling).");
+  try {
+    const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: ['weight_scale'] }], optionalServices: ['body_composition'] });
+    alert("Aqlli tarozi ulandi: " + (dev.name || "Smart Scale") + ". Taroziga chiqing!");
+  } catch (e) { alert("Bluetooth tarozi topilmadi yoki bekor qilindi."); }
+}
+
+function renderComp(p) {
+  const m = p === 'week' ? 1 : (p === 'month' ? 3 : 8);
+  const names = st.gender === 'male' ? ["Sardor M.", "Jamshid K.", "Bekzod R."] : ["Madina K.", "Dilnoza R.", "Nilufar T."];
+  const arr = [{ n: st.fn + " (Siz)", hp: st.hp, me: 1 }, { n: names.shift(), hp: 310 * m }, { n: names.shift(), hp: 230 * m }, { n: names.shift(), hp: 170 * m }].sort((a, b) => b.hp - a.hp);
+  document.getElementById('comp-list').innerHTML = arr.map((u, i) => `<div class="row ${u.me?'ok':''}"><span>#${i+1} <b>${u.n}</b></span><b style="color:#d97706">${u.hp} HP</b></div>`).join('');
+}
+
+function renderRes(p) {
+  const lost = Math.max(0, +(st.wStart - st.wCurr).toFixed(1));
+  const m = p === 'week' ? 1 : (p === 'month' ? 2.5 : 5);
+  const names = st.gender === 'male' ? ["Sardor M.", "Jamshid K.", "Bekzod R."] : ["Madina K.", "Dilnoza R.", "Nilufar T."];
+  const arr = [{ n: st.fn + " (Siz)", kg: lost, me: 1 }, { n: names.shift(), kg: +(1.9 * m).toFixed(1) }, { n: names.shift(), kg: +(1.4 * m).toFixed(1) }].sort((a, b) => b.kg - a.kg);
+  document.getElementById('res-list').innerHTML = arr.map((u, i) => `<div class="row ${u.me?'ok':''}"><span>#${i+1} <b>${u.n}</b></span><b style="color:#059669">-${u.kg} kg</b></div>`).join('');
+}
+
+function loadYT() {
+  const url = document.getElementById('yt-url').value.trim();
+  const m = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (!m) return alert("To‘g‘ri YouTube ssilkasini kiriting!");
+  const src = "https" + "://https://youtube.com" + m.pop();
+  document.getElementById('yt-box').innerHTML = `<iframe width="100%" height="210" style="border-radius:14px;border:none" src="${src}" allowfullscreen></iframe><button type="button" class="btn" onclick="addLog('Video mashq bajarildi',15);save()">✅ Video mashqni bajardim (+15 HP)</button>`;
+}
+
+function inviteNet(net) {
+  st.friends.push(`${net} do‘st #${st.friends.length + 1}`);
+  addLog(`${net} orqali do‘st taklif qilindi`, 30);
+  alert(`${net} orqali taklif yuborildi! +30 HP qo‘shildi.`);
+  save();
+}
+
+function rateApp() {
+  if (!st.rated) { st.rated = true; addLog("Ilova baholandi ⭐", 10); save(); }
+  alert("Rahmat! Sizga +10 HP va 'Ilova Baholovchisi' nishoni berildi!");
+}
+
+function sendFeed() {
+  const t = document.getElementById('fb-txt').value.trim();
+  if (!t) return alert("Fikringizni yozing!");
+  if (!st.fed) { st.fed = true; addLog("Fikr bildirildi 💬", 10); save(); }
+  document.getElementById('fb-txt').value = '';
+  alert("Fikringiz qabul qilindi! +10 HP va 'G‘oya Muallifi' nishoni berildi!");
+}
+
+function socTask(net) {
+  st.soc[net] = true;
+  alert("Ajoyib! Obuna, layk va ulashish qayd etildi ✅");
+}
+
+function claimSocPremium() {
+  if (!st.soc.ig || !st.soc.tg || !st.soc.yt) return alert("Avval Instagram, Telegram va YouTube tugmalarini bosib shartlarni bajaring!");
+  if (st.socClaimed) return alert("Siz ushbu mukofotni olgansiz!");
+  st.socClaimed = true; st.premDays += 7; st.plan = "Premium (+7 kun bonus)";
+  addLog("Ijtimoiy tarmoqlar bonusi: +7 kun Premium", 20);
+  save();
+  alert("👑 Tabriklaymiz! Sizga 7 kunlik BEPUL Premium berildi!");
+}
+
+function saveScaleTime() { st.scaleTime = document.getElementById('scale-time').value; save(); }
+function buyPl(p) { alert(p + " tarifini ulash uchun to‘lov oynasi keyingi bosqichda ulanadi!"); }
+function setKey() { const k = prompt("Gemini API kalit:", localStorage.getItem('gk') || ''); if (k) localStorage.setItem('gk', k.trim()); }
+function toB(f) { return new Promise(r => { const fr = new FileReader(); fr.readAsDataURL(f); fr.onload = () => r(fr.result.split(',').pop()); }); }
+
+function apiUrl(k) {
+  const h = "generativelanguage" + ".googleapis.com";
+  return "https" + "://" + h + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + k;
+}
+
+async function calcMeal() {
+  let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+  const txt = document.getElementById('meal-txt').value.trim(), img = document.getElementById('meal-img').files.item(0);
+  if (!txt && !img) return alert("Taom nomini yozing yoki rasm yuklang!");
+  const btn = document.getElementById('meal-btn'); btn.innerText = "Hisoblanmoqda..."; btn.disabled = true;
+  let parts = [{ text: `Taom kaloriyasini hisobla: "${txt}".` }];
+  if (img) parts.push({ inline_data: { mime_type: img.type, data: await toB(img) } });
+  try {
+    const r = await fetch(apiUrl(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { n: { type: "STRING" }, c: { type: "INTEGER" } }, required: ["n", "c"] } } }) });
+    const j = await r.json();
+    const x = JSON.parse(j.candidates.shift().content.parts.shift().text);
+    st.cal += x.c;
+    const m = document.getElementById('meal-t').value;
+    const lim = m === 'l' ? Math.round(st.tCal * 0.4) : Math.round(st.tCal * 0.3);
+    const over = x.c - lim;
+    const out = document.getElementById('meal-out'); out.style.display = 'block';
+    if (over <= 0) {
+      if (!st.meals[m]) { st.meals[m] = true; addLog(`Ovqat tahlili (${x.n})`, 10); }
+      out.style.background = "#ecfdf5"; out.style.border = "1px solid #10b981";
+      out.innerHTML = `<b>🥗 ${x.n}</b> — <b>${x.c} kkal</b> (Me'yor: ${lim} kkal) • <b style="color:#059669">+10 HP ✅</b>`;
+    } else {
+      out.style.background = "#fff1f2"; out.style.border = "1px solid #f43f5e";
+      out.innerHTML = `<b style="color:#e11d48">⚠️ ${x.n} (${x.c} kkal) — Me'yordan +${over} kkal ortiqcha!</b><br><span style="font-size:12px;color:#9f1239">Siz belgilangan me’yordan <b>+${over} kkal</b> ortiqcha kaloriya tanovul qilyapsiz, buning uchun <b>XP (HP) ola olmaysiz</b>. Bu sizda ortiqcha vazn oshishiga yoki maqsadingizga yetish kechikishiga olib kelishi mumkin!</span>`;
+    }
+    save();
+  } catch (e) { alert("API kalitni tekshiring!"); }
+  btn.innerText = "Kaloriya hisoblash"; btn.disabled = false;
+}
+
+async function checkDorojka() {
+  let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+  const img = document.getElementById('dor-img').files.item(0);
+  if (!img) return alert("Begovoy dorojka ekranini rasmga olib yuklang!");
+  const btn = document.getElementById('dor-btn'); btn.innerText = "AI rasmni tekshirmoqda..."; btn.disabled = true;
+  try {
+    const parts = [{ text: "Begovoy dorojka ekranidagi masofani (km) aniqla." }, { inline_data: { mime_type: img.type, data: await toB(img) } }];
+    const r = await fetch(apiUrl(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { km: { type: "NUMBER" } }, required: ["km"] } } }) });
+    const j = await r.json();
+    const x = JSON.parse(j.candidates.shift().content.parts.shift().text);
+    const t = document.getElementById('dor-type').value;
+    addKm(t, x.km);
+    alert(`✅ Tasdiqlandi: ${x.km} km masofa qo‘shildi!`);
+  } catch (e) { alert("Rasmni o‘qib bo‘lmadi, aniqroq rasm yuklang!"); }
+  btn.innerText = "AI Rasmni tekshirish (+HP)"; btn.disabled = false;
+}
+
+async function analyzeScalePhoto() {
+  let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+  const img = document.getElementById('sc-img').files.item(0);
+  if (!img) return;
+  try {
+    const parts = [{ text: "Aqlli tarozi ekranidagi vazn (w), yog' foizi (fat), suv foizi (wat) va mushak massasini (mus) aniqla." }, { inline_data: { mime_type: img.type, data: await toB(img) } }];
+    const r = await fetch(apiUrl(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { w: { type: "NUMBER" }, fat: { type: "NUMBER" }, wat: { type: "NUMBER" }, mus: { type: "NUMBER" } }, required: ["w", "fat", "wat", "mus"] } } }) });
+    const j = await r.json();
+    const x = JSON.parse(j.candidates.shift().content.parts.shift().text);
+    st.scaleData = x; st.wCurr = x.w; save();
+    alert("✅ Tarozi ko‘rsatkichlari muvaffaqiyatli o‘qildi!");
+  } catch (e) { alert("Tarozi rasmini o‘qib bo‘lmadi."); }
+}
+
+async function getScaleAdvice() {
+  let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+  const box = document.getElementById('scale-advice'); box.style.display = 'block'; box.innerText = "🩺 AI Dietolog tahlil qilmoqda...";
+  try {
+    const promptTxt = `Sen professional dietologsan. Foydalanuvchi ko'rsatkichlari: Vazn ${st.scaleData.w} kg, Yog' ${st.scaleData.fat}%, Suv ${st.scaleData.wat}%, Mushak ${st.scaleData.mus} kg. Qaysi ko'rsatkichlarda kamchilik bor va nimalarga e'tibor berish kerakligini o'zbek tilida qisqa tushuntir.`;
+    const r = await fetch(apiUrl(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: promptTxt }] }] }) });
+    const j = await r.json();
+    box.innerHTML = "<b>🩺 AI Dietolog xulosasi:</b><br>" + j.candidates.shift().content.parts.shift().text;
+  } catch (e) { box.innerText = "API kalitni tekshiring!"; }
+}
+
+async function calcFreeEx() {
+  let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+  const txt = document.getElementById('free-ex').value.trim(); if (!txt) return alert("Mashqni yozing!");
+  const btn = document.getElementById('fex-btn'); btn.innerText = "Hisoblanmoqda..."; btn.disabled = true;
+  try {
+    const r = await fetch(apiUrl(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Quyidagi mashqda sarflangan kaloriyani hisobla: "${txt}".` }] }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { c: { type: "INTEGER" } }, required: ["c"] } } }) });
+    const j = await r.json();
+    const x = JSON.parse(j.candidates.shift().content.parts.shift().text);
+    const hp = Math.floor(x.c / 20) * 5;
+    if (hp > 0) addLog(`Erkin mashq (${x.c} kkal)`, hp);
+    save();
+    document.getElementById('fex-out').innerText = `🔥 Sarflandi: ${x.c} kkal • Olindi: +${hp} HP!`;
+  } catch (e) { alert("API kalitni tekshiring!"); }
+  btn.innerText = "Kaloriya va HP hisoblash"; btn.disabled = false;
+}
+
+async function askDiet() {
+  if (!st.plan.includes('Premium') && st.premDays <= 0) return alert("AI Dietolog chat faqat Premium tarifida ishlaydi!");
+  let k = localStorage.getItem('gk'); if (!k) { setKey(); k = localStorage.getItem('gk'); if (!k) return; }
+  const q = document.getElementById('chat-in').value.trim(); if (!q) return;
+  const log = document.getElementById('chat-log');
+  log.innerHTML += `<div style="margin-top:6px;text-align:right"><b>Siz:</b> ${q}</div>`;
+  document.getElementById('chat-in').value = '';
+  try {
+    const r = await fetch(apiUrl(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Sen o'zbek tilida gapiruvchi professional dietologsan. Qisqa va aniq javob ber: ${q}` }] }] }) });
+    const j = await r.json();
+    const ans = j.candidates.shift().content.parts.shift().text;
+    st.dietCount += 1; save();
+    log.innerHTML += `<div style="margin-top:6px;color:#059669"><b>🩺 AI Dietolog:</b> ${ans}</div>`;
+    log.scrollTop = log.scrollHeight;
+  } catch (e) { alert("Xatolik!"); }
+}
+
+function voiceChat() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert("Ovozli kiritish uchun Chrome brauzeridan foydalaning.");
+  const rec = new SR(); rec.lang = 'uz-UZ';
+  rec.onresult = e => { document.getElementById('chat-in').value = e.results.item(0).item(0).transcript; askDiet(); };
+  rec.start();
+}
+
+render();
+</script>
+</body>
+</html>
