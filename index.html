@@ -271,6 +271,74 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
         </div>
         <div class="box">
           <b>📸 Begovoy Dorojka ekranini AI orqali tasdiqlash</b>
+                    <select id="dor-type">
+            <option value="walk">🚶‍♀️ Yurish (2 HP/km)</option>
+            <option value="fast">🏃‍♀️ Tez yurish (3 HP/km)</option>
+            <option value="run">🔥 Yugurish (5 HP/km)</option>
+          </select>
+          <input type="file" id="dor-img" accept="image/*">
+          <button type="button" class="btn" id="dor-btn" onclick="checkDorojka()">AI Rasmni tekshirish (+HP)</button>
+        </div>
+        <div class="box">
+          <b>🤖 AI Erkin Mashq (Har 20 kkal = +5 HP)</b>
+          <textarea id="free-ex" rows="2" placeholder="Masalan: 10 ta o'tirib-turdim, 10 ta plank, 10 ta swing..."></textarea>
+          <button type="button" class="btn" id="fex-btn" onclick="calcFreeEx()">Kaloriya va HP hisoblash</button>
+          <div id="fex-out" style="margin-top:8px;font-size:13px;color:#059669;font-weight:700"></div>
+        </div>
+        <div class="box">
+          <b>🎬 Video Mashqlar (YouTube ssilka)</b>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="yt-url" placeholder="YouTube video ssilkasini qo'ying...">
+            <button type="button" class="btn" style="width:auto;padding:0 14px" onclick="loadYT()">Ochish</button>
+          </div>
+          <div id="yt-box" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <!-- 4. START -->
+      <div id="s-start" class="sec">
+        <div class="box">
+          <b>🚩 START — Boshlang‘ich ma'lumotlar va JSST tahlili</b>
+          <div id="start-card" style="margin-top:10px"></div>
+          <div id="who-box" style="margin-top:12px;background:#f0fdf4;border:1px solid #bbf7d0;padding:12px;border-radius:14px;font-size:13px"></div>
+        </div>
+      </div>
+
+      <!-- 5. FINISH -->
+      <div id="s-finish" class="sec">
+        <div class="box">
+          <b>🏁 FINISH — Maqsad va Yonboshlama Marra Shkalasi</b>
+          <div style="margin-top:10px;background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:16px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px">
+              <span>🚩 Start: <b id="sh-s">80 kg</b></span>
+              <span style="color:#059669" id="sh-lvl">7-daraja</span>
+              <span>🏁 Finish: <b id="sh-g">65 kg</b></span>
+            </div>
+            <div class="hbar" style="height:28px">
+              <div class="hfill" id="sh-bar" style="width:0%"></div>
+              <div class="htxt" id="sh-pct">0% bajarildi</div>
+            </div>
+            <p style="font-size:12px;color:#475569;margin-top:8px;text-align:center" id="sh-desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. AQLLI TAROZI -->
+      <div id="s-scale" class="sec">
+        <div class="box">
+          <b>⚖️ AQLLI TAROZI — Tana tarkibi va AI Dietolog maslahati</b>
+          <div class="g2" style="margin-top:8px">
+            <button type="button" class="btn btn-blue" onclick="connectScale()">📡 Bluetooth Tarozini ulash</button>
+            <button type="button" class="btn btn-soft" onclick="document.getElementById('sc-img').click()">📸 Tarozi ekranini rasmga olish</button>
+          </div>
+          <input type="file" id="sc-img" accept="image/*" style="display:none" onchange="analyzeScalePhoto()">
+          <div id="scale-metrics" style="margin-top:10px"></div>
+          <button type="button" class="btn btn-gold" style="margin-top:10px" onclick="getScaleAdvice()">🩺 AI Dietolog maslahatini olish</button>
+          <div id="scale-advice" style="display:none;margin-top:10px;background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:14px;font-size:13px"></div>
+        </div>
+      </div>
+
+
       <!-- 7. RAQOBAT (AYOLLAR / ERKAKLAR ALOHIDA) -->
       <div id="s-comp" class="sec">
         <div class="box">
